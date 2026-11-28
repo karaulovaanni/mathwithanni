@@ -1,6 +1,14 @@
 (()=>{
 const panels=[...document.querySelectorAll('[role=tabpanel]')], tabs=[...document.querySelectorAll('[data-lesson]')];
-function openLesson(){const hash=decodeURIComponent(location.hash.slice(1)), target=document.getElementById(hash);const panel=target?.closest('[role=tabpanel]')||panels.find(p=>p.id===hash+'Lesson')||panels[0];panels.forEach(p=>p.hidden=p!==panel);tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===panel.id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});if(target)setTimeout(()=>target.scrollIntoView({block:'start'}),0)}
+const menu=document.querySelector('.lesson-tabs'),hero=document.querySelector('.hero');
+const lessonBar=document.createElement('div');lessonBar.className='lesson-page-bar';lessonBar.hidden=true;
+lessonBar.innerHTML='<a href="#topics" class="lesson-back">Все темы</a><label>Тема <select aria-label="Перейти к теме"></select></label>';menu.after(lessonBar);
+const lessonSelect=lessonBar.querySelector('select');lessonSelect.innerHTML=tabs.map(t=>`<option value="${t.dataset.lesson}">${t.textContent.replace(/Тема (\d+)/,'$1 · ')}</option>`).join('');lessonSelect.onchange=()=>location.hash=lessonSelect.value==='shares'?'intro':lessonSelect.value;
+function openLesson(){const hash=decodeURIComponent(location.hash.slice(1)),target=document.getElementById(hash);const isMenu=!hash||hash==='topics';const panel=isMenu?null:target?.closest('[role=tabpanel]')||panels.find(p=>p.id===hash+'Lesson')||null;
+menu.hidden=!!panel;hero.hidden=!!panel;lessonBar.hidden=!panel;document.body.classList.toggle('topic-menu-open',!panel);
+panels.forEach(p=>p.hidden=p!==panel);tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===panel?.id;t.setAttribute('aria-selected',on);t.tabIndex=0;if(on)lessonSelect.value=t.dataset.lesson});
+if(target&&panel)setTimeout(()=>target.scrollIntoView({block:'start'}),0);else if(!panel)window.scrollTo(0,0)}
+
 tabs.forEach((t,i)=>{t.onclick=()=>{location.hash=t.dataset.lesson==='shares'?'intro':t.dataset.lesson};t.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();let k=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[k].focus();tabs[k].click()}}});addEventListener('hashchange',openLesson);openLesson();
 const svg=(body,box='0 0 760 220',label='Модель задачи')=>`<svg viewBox="${box}" role="img" aria-label="${label}">${body}</svg>`;
 const text=(x,y,s,size=20)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" fill="#514b59">${s}</text>`;

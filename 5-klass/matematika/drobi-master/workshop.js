@@ -39,6 +39,6 @@ const shortSectionNames={
  'Сравнение дробей':'О сравнении','Знаменатели равны':'Один знаменатель','Числители равны':'Один числитель','И числители, и знаменатели разные':'Разные дроби','Общий тренажёр':'Тренировка','От точек к цепочке дробей':'Прямая и порядок','Сравни и объясни':'В тетрадь',
  'Дробная черта — знак деления':'Дробная черта','Правильные и неправильные дроби':'Виды дробей','От части до нескольких целых':'Модели','Кондитерская: собери заказ':'Собери заказ','Нарисуй, реши, объясни':'В тетрадь'
 };
-function outlineUpdate(){const panel=document.querySelector('[role=tabpanel]:not([hidden])');if(!panel)return;const sections=[...panel.querySelectorAll(':scope > section')];outline.innerHTML='<strong>В теме</strong>'+sections.map((s,i)=>{if(!s.id)s.id=panel.id+'-part-'+i;const full=s.querySelector('h2')?.textContent||'';const title=s.dataset.nav||shortSectionNames[full]||full;return `<a href="#${s.id}" title="${full}">${title}</a>`}).join('');}
+function outlineUpdate(){const panel=document.querySelector('[role=tabpanel]:not([hidden])');outline.hidden=!panel;if(!panel)return;const sections=[...panel.querySelectorAll(':scope > section')];outline.innerHTML='<strong>В теме</strong>'+sections.map((s,i)=>{if(!s.id)s.id=panel.id+'-part-'+i;const full=s.querySelector('h2')?.textContent||'';const title=s.dataset.nav||shortSectionNames[full]||full;return `<a href="#${s.id}" title="${full}">${title}</a>`}).join('');}
 window.refreshFractionOutline=outlineUpdate;addEventListener('hashchange',outlineUpdate);outlineUpdate();
 })();

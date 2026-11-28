@@ -14,10 +14,12 @@ window.MixedModels=(()=>{
    const pieces=Array.from({length:d},(_,i)=>{
     const k=j*d+i,removed=(opts.removed||[]).includes(k),fill=i<filled?(j<Math.floor(n/d)?C.whole:C.part):C.empty;
     const attr=buttons&&i<filled?`data-mx-piece="${k}" role="button" tabindex="0" aria-pressed="${removed}" aria-label="${removed?'Вернуть':'Убрать'} долю ${k+1}"`:'';
+    const a=-Math.PI/2+2*Math.PI*(i+.5)/d,tx=34*Math.cos(a),ty=34*Math.sin(a);
+    const berry=i<filled&&!removed?`<g pointer-events="none"><circle cx="${tx}" cy="${ty}" r="5" fill="#a84b73"/><circle cx="${tx-1.5}" cy="${ty-1.5}" r="1.5" fill="#e9b5cc"/></g>`:'';
     const path=shape==='pies'?`<path d="${wedge(i,d)}" fill="${removed?C.empty:fill}" stroke="#fff9ef" stroke-width="2"/>`:`<rect x="${8+i*120/d}" y="27" width="${120/d}" height="74" rx="2" fill="${removed?C.empty:fill}" stroke="white" stroke-width="2"/>`;
-    return `<g ${attr} class="${removed?'mx-removed':''}">${path}</g>`;
+    return `<g ${attr} class="${removed?'mx-removed':''}">${path}${shape==='pies'?berry:''}</g>`;
    }).join('');
-   return `<svg viewBox="0 0 136 136" role="${buttons?'group':'img'}" aria-label="${filled} из ${d} долей одного целого">${shape==='pies'?'<g transform="translate(68 66)"><circle r="61" fill="#f9dfb7" stroke="#c9a67f" stroke-width="2"/>'+pieces+'</g>':pieces}</svg>`;
+   return `<svg viewBox="0 0 136 136" role="${buttons?'group':'img'}" aria-label="${filled} из ${d} долей одного целого">${shape==='pies'?'<g transform="translate(68 66)"><circle cy="3" r="64" fill="#d8cfdf" opacity=".28"/><circle r="62" fill="#edc78e" stroke="#be935b" stroke-width="2"/><circle r="59" fill="none" stroke="#fff1c8" stroke-width="2" stroke-dasharray="3 5"/>'+pieces+'</g>':pieces}</svg>`;
   }).join('')}</div>`;
  }
  function ray(n,d,units=4,interactive=false,ghost=false){

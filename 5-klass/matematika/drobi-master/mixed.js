@@ -34,13 +34,15 @@
  if(wholeSection)bySection('mixed-parts').after(wholeSection);
  function bySection(id){return document.getElementById(id)}
  function init(id,bank){typesPractice(document.getElementById(id+'Deck'),bank)}
- init('mixed-pictures',B.pictures);init('mixed-parts',B.parts);init('mixed-extract',B.toMixed);init('mixed-pack',B.toFraction);init('mixed-stories',B.stories);init('mixed-errors',B.errors);
+ init('mixed-pictures',B.pictures);init('mixed-parts',B.parts);init('mixed-extract',B.toMixed.map(t=>({...t,solution:'Раздели числитель на знаменатель с остатком. Частное — целая часть, остаток — числитель. Знаменатель сохраняется.'})));init('mixed-pack',B.toFraction);init('mixed-stories',B.stories);init('mixed-errors',B.errors);
  const by=id=>document.getElementById(id);
  function loose(n,d,interactive=false,removed=[]){return `<div class="mx-loose-pieces">${Array.from({length:n},(_,i)=>`<${interactive?'button':'span'} ${interactive?`data-loose="${i}" aria-pressed="${removed.includes(i)}" aria-label="${removed.includes(i)?'Вернуть':'Убрать'} долю ${i+1}"`:''} class="${removed.includes(i)?'mx-removed':''}"><svg viewBox="0 0 75 75" aria-hidden="true"><path d="M10 66L10 10A56 56 0 0 1 ${10+56*Math.sin(2*Math.PI/d)} ${66-56*Math.cos(2*Math.PI/d)}Z" fill="${M.C.part}" stroke="#f5d6b2" stroke-width="3"/></svg>${F(1,d)}</${interactive?'button':'span'}>`).join('')}</div>`}
  
  function meaning(){const w=+by('mxW').value,d=+by('mxD').value;by('mxN').max=d-1;if(+by('mxN').value>=d)by('mxN').value=d-1;const n=+by('mxN').value;by('mxWOut').value=w;by('mxNOut').value=n;by('mxMeaningPicture').innerHTML=M.pies(w*d+n,d);by('mxMeaningEquation').innerHTML=`<div class="mx-anatomy"><div><span>Целая часть</span>${W(w)}</div><div><span>Дробная часть</span>${F(n,d)}</div></div>`;by('mxMeaningRay').innerHTML=M.ray(w*d+n,d,Math.max(3,w+1))}
  ['mxW','mxD','mxN'].forEach(id=>by(id).oninput=meaning);meaning();
  window.mountMixedWorkshops();
+ by('mixed-parts').after(by('mixed-ray'));
+
  fractionChoices(by('mxRayModes'),[['read','Напиши число'],['place','Поставь точку']],v=>{if(v==='read')init('mixed-ray',B.line);else rayPlace()});by('mxRayModes').querySelector('button').setAttribute('aria-pressed','true');init('mixed-ray',B.line);
  function rayPlace(){let idx=0,chosen=null;const host=by('mixed-rayDeck');host.classList.add('types-trainer');
  function draw(){const t=B.specimens[idx],units=Math.max(3,t.w+1);host.innerHTML=`<div class="focus-numbers numbers">${B.specimens.map((_,i)=>`<button data-task-number="${i}" aria-current="${i===idx?'step':'false'}">${i+1}</button>`).join('')}</div><div class="practice-question">Поставь точку.${E(S(t.w,t.n,t.d))}</div><div class="mx-ray-scroll">${M.ray(chosen,t.d,units,true,chosen===null)}</div><button class="primary mx-place-check">Проверить</button><p class="feedback" aria-live="polite"></p><div class="practice-navigation"><button class="focus-prev"${idx===0?' disabled':''}>Назад</button><span>${idx+1} из 24</span><button class="focus-next"${idx===23?' disabled':''}>Следующее</button></div>`;
