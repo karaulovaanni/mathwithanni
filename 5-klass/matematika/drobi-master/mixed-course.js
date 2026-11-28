@@ -28,7 +28,7 @@
   tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{current=+b.dataset.case;draw()});draw();L.list(document.getElementById('coursePractice-'+g.id),D.practice[g.id]);
  });
  L.matching(document.getElementById('courseMatching'),D.pairs);
- L.list(document.getElementById('courseStories'),[B.opStories[0],B.opStories[1],B.opStories[12],B.opStories[15]]);
+ L.list(document.getElementById('courseStories'),[B.opStories[0],B.opStories[1],B.opStories[12],B.opStories[15]].map(t=>({...t,visual:''})));
  L.list(document.getElementById('courseAudits'),[B.opErrors[0],B.opErrors[1],B.opErrors[4],B.opErrors[7]]);
  mountBakery();
  function mountBakery(){const bakery=document.getElementById('mixedBakery');let solved=false;

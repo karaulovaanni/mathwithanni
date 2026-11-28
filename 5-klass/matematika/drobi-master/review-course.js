@@ -47,7 +47,7 @@ window.mountFractionReview=function(topic){
  grouping('Натуральное, смешанное и дробь',[D.practice.add[0],D.practice.add[1],D.practice.add[2],D.practice.subtract[0],D.practice.subtract[2],D.practice.subtract[3]]),
  grouping('Два смешанных числа',[...D.practice.add.slice(4),...D.practice.subtract.slice(4)]),
  grouping('Выделяем целое',D.practice.carry),grouping('Разменяем целое',D.practice.borrow.slice(0,5)),
- {title:'Соедини пары',pairs:D.pairs},grouping('Задачи',[B.opStories[0],B.opStories[12]]),grouping('Проверь запись',[B.opErrors[0],B.opErrors[1],B.opErrors[4]])]
+ {title:'Соедини пары',pairs:D.pairs},grouping('Задачи',[B.opStories[0],B.opStories[12]].map(t=>({...t,visual:''}))),grouping('Проверь запись',[B.opErrors[0],B.opErrors[1],B.opErrors[4]])]
  };
  const plan=plans[topic];window.reviewPlans=plans;document.getElementById('reviewDifficulty').textContent='Повторение по разделам. Выбирай нужный блок и работай со списком заданий.';
  const deck=document.getElementById('reviewDeck');deck.className='review-course';deck.innerHTML=`<nav class="review-course-nav" aria-label="Разделы повторения">${plan.map((g,i)=>`<a href="#review-block-${i}">${g.title}</a>`).join('')}</nav>${plan.map((g,i)=>`<section id="review-block-${i}" class="review-course-block"><h2>${g.title}</h2>${g.intro?`<p class="course-lead">${g.intro}</p>`:''}<div class="review-board"></div></section>`).join('')}`;
