@@ -2,9 +2,10 @@
 (()=>{
  const containers='.focused-trainer,.types-trainer,.practice-deck,.mixed-deck,.mini-trainer,.common-practice,#types-game';
  let active=null;
- function remember(e){const el=e.target.closest?.(containers);if(el)active=el}
+ function remember(e){if(e.target.closest?.('.lesson-list,#mixedBakery')){active=null;return}const el=e.target.closest?.(containers);if(el)active=el}
  document.addEventListener('pointerdown',remember);document.addEventListener('focusin',remember);
  document.addEventListener('keydown',e=>{
+  if(e.target.closest?.('.lesson-list,#mixedBakery'))return;
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
   if(e.target.closest?.('textarea,[contenteditable="true"],input[type="range"],select,[role="tablist"]'))return;
   let host=e.target.closest?.(containers)||active;
