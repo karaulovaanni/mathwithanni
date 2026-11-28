@@ -7,7 +7,7 @@ window.mountMixedWorkshops=function(){
  shell(forward,'mxToMixed',presets,['17 пятых','11 четвертых','23 шестых','18 шестых']);
  shell(reverse,'mxToFraction',reversePresets,['3 целых 2 пятых','2 целых 3 четвертых','1 целая 5 шестых','4 целых 1 третья']);
  function pile(n,d){const r=70,angle=2*Math.PI/d;return `<div class="mx-piece-pile" role="img" aria-label="${n} отдельных долей, каждая — одна ${d}-я пирога">${Array.from({length:n},()=>`<svg viewBox="0 0 80 104" aria-hidden="true"><path d="M5 80V10A${r} ${r} 0 0 1 ${5+r*Math.sin(angle)} ${80-r*Math.cos(angle)}Z" fill="${M.C.part}" stroke="#edc8a5" stroke-width="3"/></svg>`).join('')}</div>`}
- function uncut(w,n,d){return `<div class="mx-uncut">${Array.from({length:w},()=>'<svg viewBox="0 0 136 136" aria-label="Один целый пирог" role="img"><circle cx="68" cy="68" r="61" fill="#f7d8b1" stroke="#c9a67f" stroke-width="2"/><circle cx="68" cy="68" r="56" fill="#9274b7"/></svg>').join('')}${M.pies(n,d)}</div>`}
+ function uncut(w,n,d){return `<div class="mx-uncut">${M.pies(w*d,d,'pies',{uncut:true})}${M.pies(n,d)}</div>`}
  function progress(id,step,names){document.getElementById(id+'Progress').innerHTML=names.map((name,i)=>`<span ${i===step?'aria-current="step"':''} class="${i<step?'is-done':''}"><small>${i+1}</small>${name}</span>`).join('')}
  let a=0,b=0;
  function drawForward(){const[n,d]=presets[+document.getElementById('mxToMixedSelect').value],w=Math.floor(n/d),r=n%d;progress('mxToMixed',a,['Доли','Собираем','Делим','Записываем','Проверяем']);
