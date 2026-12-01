@@ -129,3 +129,6 @@ function generate(topic,level,skill){const rand=(a,b)=>a+Math.floor(Math.random(
  else return null;q.skill=skill;q.id='gen-'+topic+'-'+level+'-'+skill+'-'+[a,b,c].join('-');return q;}
 root.LetterData={groups,skills,generate,topicSkills:{1:['classify','box','read','weights','construct'],2:['substitute','actions','order','several','tables','errors'],3:['translate','parts','stories','brackets','reason']}};
 })(typeof window==='undefined'?globalThis:window);
+
+
+for(const key of ["read","substitute","actions","order","several","tables"]){const list=window.LetterData.groups[key];list.push(list.shift());}
