@@ -44,6 +44,7 @@ window.typesPractice = function(host, bank) {
   function value(name){const el=input.querySelector(`[data-field="${name}"]`);return el&&el.value.trim()!==''?Number(el.value):NaN}
   function pairOK(name,expected,strict){const n=value(name+'-n'),d=value(name+'-d');return Number.isInteger(n)&&Number.isInteger(d)&&n>=0&&d>0&&(strict?n===expected[0]&&d===expected[1]:n*expected[1]===d*expected[0])}
   function check(){
+   if(host.closest('#mixedOperationsLesson,#mixedAdvancedLesson')&&!input.hidden&&['mixed','fraction','fractionOrWhole','number'].includes(t.kind)&&(!t.audit||auditPicked==='error')&&[...input.querySelectorAll('input')].some(el=>el.value.trim()==='')){box.querySelector('.feedback').className='feedback';box.querySelector('.feedback').textContent=t.audit?'Впиши исправленный вариант.':'Заполни все поля ответа.';return}
    let ok=false;
    if(t.kind==='choice'||t.kind==='compare')ok=picked!==''&&picked===String(t.answer);
    else if(t.kind==='mixed'){

@@ -3,7 +3,7 @@ const panels=[...document.querySelectorAll('[role=tabpanel]')], tabs=[...documen
 const menu=document.querySelector('.lesson-tabs'),hero=document.querySelector('.hero');
 const lessonBar=document.createElement('div');lessonBar.className='lesson-page-bar';lessonBar.hidden=true;
 lessonBar.innerHTML='<a href="#topics" class="lesson-back">Все темы</a><label>Тема <select aria-label="Перейти к теме"></select></label>';menu.after(lessonBar);
-const lessonSelect=lessonBar.querySelector('select');lessonSelect.innerHTML=tabs.map(t=>`<option value="${t.dataset.lesson}">${t.textContent.replace(/Тема (\d+)/,'$1 · ')}</option>`).join('');lessonSelect.onchange=()=>location.hash=lessonSelect.value==='shares'?'intro':lessonSelect.value;
+const lessonSelect=lessonBar.querySelector('select');lessonSelect.innerHTML=tabs.map(t=>`<option value="${t.dataset.lesson}">${t.textContent.replace(/Тема\s+(\d+)(?:\s*·\s*часть\s*(\d+))?/,(_,n,part)=>n+' · '+(part?'часть '+part+' · ':''))}</option>`).join('');lessonSelect.onchange=()=>location.hash=lessonSelect.value==='shares'?'intro':lessonSelect.value;
 function openLesson(){const hash=decodeURIComponent(location.hash.slice(1)),target=document.getElementById(hash);const isMenu=!hash||hash==='topics';const panel=isMenu?null:target?.closest('[role=tabpanel]')||panels.find(p=>p.id===hash+'Lesson')||null;
 menu.hidden=!!panel;hero.hidden=!!panel;lessonBar.hidden=!panel;document.body.classList.toggle('topic-menu-open',!panel);
 panels.forEach(p=>p.hidden=p!==panel);tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===panel?.id;t.setAttribute('aria-selected',on);t.tabIndex=0;if(on){lessonSelect.value=t.dataset.lesson;[...lessonSelect.options].forEach(o=>o.defaultSelected=o.value===t.dataset.lesson)}});

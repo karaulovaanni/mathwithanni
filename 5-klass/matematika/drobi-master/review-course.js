@@ -43,11 +43,17 @@ window.mountFractionReview=function(topic){
  grouping('На числовой прямой',[mixed('Запиши координату точки смешанным числом.',13,5,{visual:M.ray(13,5,3),strict:true}),fraction('Запиши координату точки неправильной дробью.',11,4,{visual:M.ray(11,4,3),strict:true})]),
  grouping('Задачи',[B.stories[1],B.stories[14]]),grouping('Проверь запись',[B.errors[0],B.errors[1],B.errors[4]])],
  mixedOperations:[
- grouping('Сначала проверь знаменатели',D.eligibility.slice(0,4)),
- grouping('Натуральное, смешанное и дробь',[D.practice.add[0],D.practice.add[1],D.practice.add[2],D.practice.subtract[0],D.practice.subtract[2],D.practice.subtract[3]]),
- grouping('Два смешанных числа',[...D.practice.add.slice(4),...D.practice.subtract.slice(4)]),
- grouping('Выделяем целое',D.practice.carry),grouping('Разменяем целое',D.practice.borrow.slice(0,5)),
- {title:'Соедини пары',pairs:D.pairs},grouping('Задачи',[B.opStories[0],B.opStories[12]].map(t=>({...t,visual:''}))),grouping('Проверь запись',[B.opErrors[0],B.opErrors[1],B.opErrors[4]])]
+ grouping('Одинаковые знаменатели',D.eligibility.slice(0,4)),
+ ...MixedCourseParts.first.groups.map(g=>grouping(g.title,MixedCourseParts.first.practice[g.id])),
+ {title:'Соедини пары',pairs:MixedCourseParts.first.pairs},
+ grouping('Проверь запись',MixedCourseParts.first.audits),
+ grouping('Задачи',MixedCourseParts.first.stories)],
+ mixedAdvanced:[
+ grouping('Нужен ли размен?',MixedCourseParts.second.decisions),
+ ...MixedCourseParts.second.groups.map(g=>grouping(g.title,MixedCourseParts.second.practice[g.id])),
+ {title:'Соедини пары',pairs:MixedCourseParts.second.pairs},
+ grouping('Проверь запись',MixedCourseParts.second.audits),
+ grouping('Задачи',MixedCourseParts.second.stories)]
  };
  const plan=plans[topic];window.reviewPlans=plans;document.getElementById('reviewDifficulty').textContent='Повторение по разделам. Выбирай нужный блок и работай со списком заданий.';
  const deck=document.getElementById('reviewDeck');deck.className='review-course';deck.innerHTML=`<nav class="review-course-nav" aria-label="Разделы повторения">${plan.map((g,i)=>`<a href="#review-block-${i}">${g.title}</a>`).join('')}</nav>${plan.map((g,i)=>`<section id="review-block-${i}" class="review-course-block"><h2>${g.title}</h2>${g.intro?`<p class="course-lead">${g.intro}</p>`:''}<div class="review-board"></div></section>`).join('')}`;

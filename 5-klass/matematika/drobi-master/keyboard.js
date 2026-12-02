@@ -7,7 +7,7 @@
  document.addEventListener('keydown',e=>{
   if(e.target.closest?.('.lesson-list,#mixedBakery'))return;
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
-  if(e.target.closest?.('textarea,[contenteditable="true"],input[type="range"],select,[role="tablist"]'))return;
+  if(e.target.closest?.('input,textarea,[contenteditable="true"],input[type="range"],select,[role="tablist"]'))return;
   let host=e.target.closest?.(containers)||active;
   if(!host?.isConnected||host.closest('[hidden]'))host=null;
   if(!host){const candidates=[...document.querySelectorAll(containers)].filter(el=>!el.closest('[hidden]'));host=candidates.filter(el=>{const r=el.getBoundingClientRect();return r.height>0&&r.top<innerHeight*.8&&r.bottom>innerHeight*.2}).sort((a,b)=>Math.abs(a.getBoundingClientRect().top-innerHeight*.3)-Math.abs(b.getBoundingClientRect().top-innerHeight*.3))[0]}
