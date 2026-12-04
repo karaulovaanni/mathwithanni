@@ -1,13 +1,13 @@
 (()=>{
-const panels=[...document.querySelectorAll('[role=tabpanel]')], tabs=[...document.querySelectorAll('[data-lesson]')];
+const panels=[...document.querySelectorAll('[role=tabpanel]:not([data-retired])')], tabs=[...document.querySelectorAll('[data-lesson]')];
 const menu=document.querySelector('.lesson-tabs'),hero=document.querySelector('.hero');
 const lessonBar=document.createElement('div');lessonBar.className='lesson-page-bar';lessonBar.hidden=true;
 lessonBar.innerHTML='<a href="#topics" class="lesson-back">Все темы</a><label>Тема <select aria-label="Перейти к теме"></select></label>';menu.after(lessonBar);
-const lessonSelect=lessonBar.querySelector('select');lessonSelect.innerHTML=tabs.map(t=>`<option value="${t.dataset.lesson}">${t.querySelector('small').textContent.replace('Тема ','')+' · '+[...t.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ')}</option>`).join('');lessonSelect.insertAdjacentHTML('beforeend','<option disabled value="next-course-part">Следующая часть курса</option>');lessonSelect.onchange=()=>location.hash=lessonSelect.value==='shares'?'intro':lessonSelect.value;
+const lessonSelect=lessonBar.querySelector('select');lessonSelect.innerHTML=tabs.map(t=>`<option value="${t.dataset.lesson}">${t.querySelector('small').textContent.replace('Тема ','')+' · '+[...t.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ')}</option>`).join('');lessonSelect.querySelector('[value=equivalence]').insertAdjacentHTML('beforebegin','<option disabled value="next-course-part">Часть 2 · Свойства дробей</option>');lessonSelect.onchange=()=>location.hash=lessonSelect.value==='shares'?'intro':lessonSelect.value;
 function openLesson(){const hash=decodeURIComponent(location.hash.slice(1)),target=document.getElementById(hash);const isMenu=!hash||hash==='topics';const panel=isMenu?null:target?.closest('[role=tabpanel]')||panels.find(p=>p.id===hash+'Lesson')||null;
 menu.hidden=!!panel;hero.hidden=!!panel;lessonBar.hidden=!panel;document.body.classList.toggle('topic-menu-open',!panel);
 panels.forEach(p=>p.hidden=p!==panel);tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===panel?.id;t.setAttribute('aria-selected',on);t.tabIndex=0;if(on){lessonSelect.value=t.dataset.lesson;[...lessonSelect.options].forEach(o=>o.defaultSelected=o.value===t.dataset.lesson)}});
-if(target&&panel)setTimeout(()=>target.scrollIntoView({block:'start'}),0);else window.scrollTo(0,0)}
+if(panel?.id===hash+'Lesson')setTimeout(()=>window.scrollTo(0,0),0);else if(target&&panel)setTimeout(()=>target.scrollIntoView({block:'start'}),0);else window.scrollTo(0,0)}
 
 tabs.forEach((t,i)=>{t.onclick=()=>{location.hash=t.dataset.lesson==='shares'?'intro':t.dataset.lesson};t.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();let k=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[k].focus();tabs[k].click()}}});addEventListener('hashchange',openLesson);openLesson();
 const svg=(body,box='0 0 760 220',label='Модель задачи')=>`<svg viewBox="${box}" role="img" aria-label="${label}">${body}</svg>`;

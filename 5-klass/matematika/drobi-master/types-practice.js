@@ -14,7 +14,14 @@ window.typesPractice = function(host, bank) {
   host.querySelectorAll('[data-task-number]').forEach(b=>b.onclick=()=>{index=+b.dataset.taskNumber;draw()});
   box.innerHTML=`${t.skill?`<p class="recap-skill">${t.skill}</p>`:''}<div class="practice-question">${t.q}</div>${t.visual?`<div class="practice-visual">${t.visual}</div>`:''}${t.audit?'<div class="audit-verdict tap-choices" aria-label="Есть ли ошибка?"></div>':''}<div class="focus-input"></div><button class="primary focus-check">Проверить</button><p class="feedback" aria-live="polite"></p>`;
   const input=box.querySelector('.focus-input');
-  if(t.kind==='integerSet')input.innerHTML='<label class="exam-set-field"><span>Все натуральные значения</span><input type="text" data-field="integerSet" aria-label="Все натуральные значения" autocomplete="off"></label>';
+  if(t.kind==='fractionChain'){
+   let k=0;input.innerHTML='<div class="property-chain mx-equation">'+t.cells.map((pair,i)=>(i?'<span>=</span>':'')+'<span class="frac">'+pair.map((v,j)=>`<span>${v===null?`<input data-field="chain-${k++}" type="number" min="1" step="1" inputmode="numeric" aria-label="${j?'Знаменатель':'Числитель'} дроби ${i+1}">`:v}</span>`).join('')+'</span>').join('')+'</div>';
+  }
+  else if(t.kind==='property'){
+   const sign=t.operation==='multiply'?'·':':',field=(key,label)=>`<input data-field="${key}" type="number" min="1" step="1" inputmode="numeric" aria-label="${label}">`;
+   input.innerHTML=`<div class="property-transform"><span class="frac"><span class="property-math-n">${t.n}</span><span class="property-math-d">${t.d}</span></span><span>=</span><span class="frac"><span class="property-math-n property-operation-row">${t.n} ${sign} ${field('factor-n',t.operation==='multiply'?'Множитель числителя':'Делитель числителя')}</span><span class="property-math-d property-operation-row">${t.d} ${sign} ${field('factor-d',t.operation==='multiply'?'Множитель знаменателя':'Делитель знаменателя')}</span></span><span>=</span><span class="frac"><span>${field('result-n','Новый числитель')}</span><span>${field('result-d','Новый знаменатель')}</span></span></div><p class="property-transform-hint">Одинаковое действие — над числителем и знаменателем.</p>`;
+  }
+  else if(t.kind==='integerSet')input.innerHTML='<label class="exam-set-field"><span>Все натуральные значения</span><input type="text" data-field="integerSet" aria-label="Все натуральные значения" autocomplete="off"></label>';
   else if(t.kind==='fraction')input.innerHTML=`<div class="fraction-entries">${t.unitDen?fractionFields('unit','Одно деление'):''}${fractionFields('answer',t.unitDen?'Координата точки':'Дробь')}</div>`;
   else if(t.kind==='mixed'){
    answerFormat='mixed';input.innerHTML='<div class="answer-format tap-choices"></div><div class="mx-answer"></div>';
@@ -48,7 +55,9 @@ window.typesPractice = function(host, bank) {
   function check(){
    if(host.closest('#mixedOperationsLesson,#mixedAdvancedLesson')&&!input.hidden&&['mixed','fraction','fractionOrWhole','number'].includes(t.kind)&&(!t.audit||auditPicked==='error')&&[...input.querySelectorAll('input')].some(el=>el.value.trim()==='')){box.querySelector('.feedback').className='feedback';box.querySelector('.feedback').textContent=t.audit?'Впиши исправленный вариант.':'Заполни все поля ответа.';return}
    let ok=false;
-   if(t.kind==='choice'||t.kind==='compare')ok=picked!==''&&picked===String(t.answer);
+   if(t.kind==='fractionChain')ok=t.answer.every((v,i)=>value('chain-'+i)===v);
+   else if(t.kind==='property')ok=value('factor-n')===t.factor&&value('factor-d')===t.factor&&value('result-n')===t.answer[0]&&value('result-d')===t.answer[1];
+   else if(t.kind==='choice'||t.kind==='compare')ok=picked!==''&&picked===String(t.answer);
    else if(t.kind==='integerSet')ok=FractionExam.integerSetOK(input.querySelector('[data-field=integerSet]').value,t.answer);
    else if(t.kind==='mixed'){
     const w=answerFormat==='proper'?0:value('mixed-w'),n=value('mixed-n'),d=value('mixed-d');
@@ -62,6 +71,7 @@ window.typesPractice = function(host, bank) {
    if(t.requireKind)ok=ok&&kind===(t.answer[0]<t.answer[1]?'proper':'improper');
    if(t.audit)ok=auditPicked==='valid'?t.auditValid:auditPicked==='error'&&!t.auditValid&&ok;
    feedback(box.querySelector('.feedback'),ok);
+   if(t.kind==='property'&&!ok){const a=value('factor-n'),b=value('factor-d');box.querySelector('.feedback').textContent=!Number.isFinite(a)||!Number.isFinite(b)?'Заполни оба действия и результат.':a!==b?'Над обоими числами выполняем одно и то же действие.':t.reduced&&a!==t.factor?'Получилась ли несократимая дробь? Проверь общий делитель.':'Проверь действие и оба числа новой дроби.';}
    if(ok&&t.audit&&auditPicked==='valid')box.querySelector('.feedback').textContent='Запись верна. Исправлять не нужно.';
    if(t.kind==='eligibility'&&!ok&&picked==='no')box.querySelector('.feedback').textContent='Знаменатели одинаковые — по этому правилу можно посчитать.';
    if(t.kind==='eligibility'&&!ok&&picked==='yes'&&!t.permitted)box.querySelector('.feedback').textContent='Знаменатели разные. По этому правилу пока не считаем.';
