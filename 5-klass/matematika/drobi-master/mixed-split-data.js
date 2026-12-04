@@ -45,3 +45,38 @@ window.MixedCourseParts=(()=>{
  const decisions=[T(3,4,1,2,5,'−'),T(3,1,1,4,5,'−'),T(6,0,2,3,7,'−'),T(5,6,0,6,11,'−'),T(1,0,0,3,4,'−'),T(7,2,0,5,9,'−')].map(t=>({q:`Нужно разменять одно целое?${t.q}`,kind:'choice',options:['Да, долей не хватает','Нет, долей хватает'],answer:isAdvanced(t)?0:1}));
  return{isAdvanced,chain,first:{groups:firstGroups,practice:practice1,stories:stories1,audits:audits1,pairs:pairs([T(2,1,3,0,5),T(4,3,2,0,5,'−'),T(1,4,2,3,5),T(6,4,0,4,5,'−')])},second:{groups:secondGroups,practice:practice2,stories:stories2,audits:audits2,decisions,pairs:pairs([T(4,0,0,3,7,'−'),T(7,0,3,4,7,'−'),T(3,1,1,5,7,'−'),T(5,2,0,5,7,'−')])}};
 })();
+
+/* Three disjoint banks: local skill practice, topical rehearsal, and a fresh mix. */
+(()=>{
+ const P=MixedCourseParts,T=LessonBoard.mixedTask,L=LessonBoard;
+ const gcd=(a,b)=>b?gcd(b,a%b):a,rat=(n,d)=>{const g=gcd(n,d);return(n/g)+'/'+(d/g)};
+ function key(t){const m=t.meta;if(!m)return null;const a=rat(m.A,m.d),b=rat(m.B,m.d);if(t.chain)return m.bracket?a+'−('+[b,rat(m.C,m.d)].sort().join('+')+')':a+m.first+b+m.second+rat(m.C,m.d);return m.sign==='+'?[a,b].sort().join('+'):a+'−'+b}
+ const used=new Set();function remember(t){const k=key(t);if(k)used.add(k)}
+ for(const data of[P.first,P.second]){data.groups.forEach(g=>g.cases.forEach(c=>[c[1],...c[2]].forEach(remember)));Object.values(data.practice).flat().forEach(remember);data.stories.forEach(remember);data.pairs.forEach(p=>remember(p.task))}
+ const skills={add:['addMixed','addNatural','addFraction'],carry:['carry','wholeSum'],subtract:['subMixed','subNatural','subFraction'],natural:['naturalFraction','naturalMixed'],borrow:['borrowMixed','borrowFraction'],chain:['chainStraight','chainBracket']};
+ let serial=1;
+ function make(skill,k){const d=4+(k*7)%13,v=1+Math.floor(k/7)%5,w=2+(k*5)%14,a=1+k%(d-2),b=1+Math.floor(k/3)%(d-a-1),low=1+k%(d-2),high=low+1+Math.floor(k/4)%(d-low-1),W=v+2+k%7;
+ switch(skill){
+ case'addMixed':return T(w,a,v,b,d);
+ case'addNatural':return k%2?T(v,0,w,a,d):T(w,a,v,0,d);
+ case'addFraction':return k%2?T(0,b,w,a,d):T(w,a,0,b,d);
+ case'carry':{const n=2+k%(d-2),m=d-n+1+Math.floor(k/3)%(n-1);return k%3?T(w,n,v,m,d):T(w,n,0,m,d)}
+ case'wholeSum':return T(w,a,k%3?v:0,d-a,d);
+ case'subMixed':return k%9===0?T(v,a,v,a,d,'−'):T(W,high,v,low,d,'−');
+ case'subNatural':return T(W,a,v,0,d,'−');
+ case'subFraction':return T(w,high,0,k%3?low:high,d,'−');
+ case'naturalFraction':return T(w,0,0,high,d,'−');
+ case'naturalMixed':return T(W,0,v,high,d,'−');
+ case'borrowMixed':return T(W,low,v,high,d,'−');
+ case'borrowFraction':return T(w,low,0,high,d,'−');
+ case'chainStraight':return k%2?P.chain(w*d+low,high,b,d,'−','+'):P.chain(w*d+a,d-a,high,d);
+ case'chainBracket':return P.chain((w+v+2)*d,v*d+a,b,d,'+','−',true);
+ }}
+ function fresh(skill,count,origin){const out=[];let attempts=0;while(out.length<count){if(++attempts>10000)throw Error('Insufficient unique fraction exercises');const t=make(skill,serial++),k=key(t);if(used.has(k))continue;used.add(k);out.push({...t,practiceOrigin:origin,practiceSkill:skill,solution:t.chain?t.solution:L.steps(t)})}return out}
+ for(const data of[P.first,P.second]){
+  data.groups.forEach(g=>g.cases.forEach((c,i)=>{c[2]=[...c[2].map(t=>({...t,practiceOrigin:'local',solution:t.chain?t.solution:L.steps(t)})),...fresh(skills[g.id][i],4,'local')]}));
+  data.practice=Object.fromEntries(data.groups.map(g=>[g.id,skills[g.id].flatMap(s=>fresh(s,4,'topical'))]));
+  data.mix=data.groups.flatMap(g=>skills[g.id].flatMap(s=>fresh(s,3,'mix')));
+ }
+ window.MixedCoursePractice={key,skills};
+})();

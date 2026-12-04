@@ -25,6 +25,7 @@ window.LessonBoard=(()=>{
  const choice=(target,items,fn)=>{target.classList.add('board-choices');target.innerHTML=items.map(([v,label])=>`<button type="button" data-value="${v}" aria-pressed="false">${label}</button>`).join('');target.querySelectorAll('button').forEach(b=>b.onclick=()=>{target.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fn(b.dataset.value);row.querySelector('.feedback').textContent=''})};
  if(t.audit){const audit=document.createElement('div');audit.className='board-audit';answer.before(audit);answer.hidden=true;choice(audit,[['valid','Всё верно'],['error','Есть ошибка']],v=>{verdict=v;answer.hidden=v!=='error'})}
  if(t.kind==='choice'||t.kind==='compare')choice(answer,t.kind==='choice'?t.options.map((x,j)=>[String(j),x]):[['<','<'],['=','='],['>','>']],v=>picked=v);
+ else if(t.kind==='integerSet')answer.innerHTML='<label class="exam-set-field"><span>Все натуральные значения</span><input type="text" data-answer="integerSet" aria-label="Все натуральные значения" autocomplete="off"></label>';
  else if(t.kind==='fraction')answer.innerHTML=`<div class="board-pair">${t.unitDen?frac('unit','Одно деление'):''}${frac('answer',t.unitDen?'Координата':'Ответ')}</div>`;
  else if(t.kind==='division')answer.innerHTML=`<div class="board-division">${field('dividend','Делимое')} : ${field('divisor','Делитель',1)}</div>`;
  else if(t.kind==='mixed'||t.kind==='fractionOrWhole'){
@@ -36,9 +37,9 @@ window.LessonBoard=(()=>{
  if(t.requireKind){const k=document.createElement('div');k.className='board-kind';answer.append(k);choice(k,[['proper','Правильная'],['improper','Неправильная']],v=>kind=v)}
  const val=name=>{const x=answer.querySelector(`[data-answer="${name}"]`);return x&&x.value.trim()!==''?Number(x.value):NaN};
  const pair=(name,expected,strict=false)=>{const n=val(name+'N'),d=val(name+'D');return Number.isInteger(n)&&n>=0&&Number.isInteger(d)&&d>0&&(strict?n===expected[0]&&d===expected[1]:n*expected[1]===expected[0]*d)};
- checks.push(()=>{let ok=false;if(t.kind==='choice'||t.kind==='compare')ok=picked!==''&&picked===String(t.answer);else if(t.kind==='fraction')ok=pair('answer',t.answer,t.strict)&&(!t.unitDen||pair('unit',[1,t.unitDen],true));else if(t.kind==='division')ok=val('dividend')===t.answer[0]&&val('divisor')===t.answer[1];else if(t.kind==='mixed'||t.kind==='fractionOrWhole'){
+ checks.push(()=>{let ok=false;if(t.kind==='choice'||t.kind==='compare')ok=picked!==''&&picked===String(t.answer);else if(t.kind==='integerSet')ok=FractionExam.integerSetOK(answer.querySelector('[data-answer=integerSet]').value,t.answer);else if(t.kind==='fraction')ok=pair('answer',t.answer,t.strict)&&(!t.unitDen||pair('unit',[1,t.unitDen],true));else if(t.kind==='division')ok=val('dividend')===t.answer[0]&&val('divisor')===t.answer[1];else if(t.kind==='mixed'||t.kind==='fractionOrWhole'){
   const[n,d]=t.answer;if(format==='whole')ok=Number.isInteger(val('whole'))&&val('whole')>=0&&val('whole')*d===n;
-  else if(format==='fraction'){ok=pair('answer',t.answer,t.strict);if(t.kind==='mixed')ok=ok&&val('answerN')<val('answerD')}
+  else if(format==='fraction'){ok=pair('answer',t.answer,t.strict);if(t.kind==='mixed')ok=ok&&(t.allowImproper||val('answerN')<val('answerD'))}
   else{const w=val('whole'),a=val('answerN'),b=val('answerD');ok=Number.isInteger(w)&&w>=0&&Number.isInteger(a)&&a>0&&Number.isInteger(b)&&b>a&&(w*b+a)*d===n*b&&(!t.strict||b===d)}
  }else ok=Number.isFinite(val('number'))&&val('number')===t.answer;
  if(t.requireKind)ok=ok&&kind===(t.answer[0]<t.answer[1]?'proper':'improper');

@@ -14,7 +14,8 @@ window.typesPractice = function(host, bank) {
   host.querySelectorAll('[data-task-number]').forEach(b=>b.onclick=()=>{index=+b.dataset.taskNumber;draw()});
   box.innerHTML=`${t.skill?`<p class="recap-skill">${t.skill}</p>`:''}<div class="practice-question">${t.q}</div>${t.visual?`<div class="practice-visual">${t.visual}</div>`:''}${t.audit?'<div class="audit-verdict tap-choices" aria-label="Есть ли ошибка?"></div>':''}<div class="focus-input"></div><button class="primary focus-check">Проверить</button><p class="feedback" aria-live="polite"></p>`;
   const input=box.querySelector('.focus-input');
-  if(t.kind==='fraction')input.innerHTML=`<div class="fraction-entries">${t.unitDen?fractionFields('unit','Одно деление'):''}${fractionFields('answer',t.unitDen?'Координата точки':'Дробь')}</div>`;
+  if(t.kind==='integerSet')input.innerHTML='<label class="exam-set-field"><span>Все натуральные значения</span><input type="text" data-field="integerSet" aria-label="Все натуральные значения" autocomplete="off"></label>';
+  else if(t.kind==='fraction')input.innerHTML=`<div class="fraction-entries">${t.unitDen?fractionFields('unit','Одно деление'):''}${fractionFields('answer',t.unitDen?'Координата точки':'Дробь')}</div>`;
   else if(t.kind==='mixed'){
    answerFormat='mixed';input.innerHTML='<div class="answer-format tap-choices"></div><div class="mx-answer"></div>';
    const fieldBox=input.querySelector('.mx-answer');
@@ -31,6 +32,7 @@ window.typesPractice = function(host, bank) {
   else if(t.kind==='choice'||t.kind==='compare')fractionChoices(input,t.kind==='choice'?t.options.map((x,i)=>[i,x]):[['<','&lt;'],['=','='],['>','&gt;']],v=>{picked=v;clear();if(instant)check()});
   else input.innerHTML='<input type="number" min="0" step="any" aria-label="Ответ" data-field="number">';
   if(t.requireKind){input.insertAdjacentHTML('beforeend','<div class="kind-answer"><span>Вид дроби</span><div class="kind-buttons"></div></div>');fractionChoices(input.querySelector('.kind-buttons'),[['proper','Правильная'],['improper','Неправильная']],v=>{kind=v;clear()})}
+  if(t.solution&&host.closest('.course-self-board'))box.insertAdjacentHTML('beforeend','<details class="course-solution"><summary>Шаги решения</summary>'+t.solution+'</details>');
   const instant=!!t.instant&&!t.requireKind;
   const checkButton=box.querySelector('.focus-check'); if(instant||t.kind==='eligibility'||t.audit)checkButton.hidden=true;
   if(t.audit){input.hidden=true;fractionChoices(box.querySelector('.audit-verdict'),[['valid','Всё верно'],['error','Есть ошибка']],v=>{auditPicked=v;input.hidden=v!=='error';checkButton.hidden=v!=='error';clear();if(v==='valid')check()})}
@@ -47,6 +49,7 @@ window.typesPractice = function(host, bank) {
    if(host.closest('#mixedOperationsLesson,#mixedAdvancedLesson')&&!input.hidden&&['mixed','fraction','fractionOrWhole','number'].includes(t.kind)&&(!t.audit||auditPicked==='error')&&[...input.querySelectorAll('input')].some(el=>el.value.trim()==='')){box.querySelector('.feedback').className='feedback';box.querySelector('.feedback').textContent=t.audit?'Впиши исправленный вариант.':'Заполни все поля ответа.';return}
    let ok=false;
    if(t.kind==='choice'||t.kind==='compare')ok=picked!==''&&picked===String(t.answer);
+   else if(t.kind==='integerSet')ok=FractionExam.integerSetOK(input.querySelector('[data-field=integerSet]').value,t.answer);
    else if(t.kind==='mixed'){
     const w=answerFormat==='proper'?0:value('mixed-w'),n=value('mixed-n'),d=value('mixed-d');
     ok=answerFormat==='whole'?Number.isInteger(value('whole'))&&value('whole')>=0&&value('whole')*t.answer[1]===t.answer[0]:Number.isInteger(w)&&w>=0&&Number.isInteger(n)&&n>0&&Number.isInteger(d)&&d>n&&(w*d+n)*t.answer[1]===t.answer[0]*d&&(!t.strict||d===t.answer[1]);
