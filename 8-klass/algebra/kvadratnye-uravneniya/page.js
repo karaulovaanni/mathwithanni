@@ -4,10 +4,20 @@ function expression(s){return RootMath.math(s.replace(/D_1/g,'d').replace(/D/g,'
 document.querySelectorAll('[data-formula]').forEach(el=>{el.innerHTML=el.dataset.formula.split('=').map(expression).join(' <span class="equals">=</span> ');});
 
 const tabs=[...document.querySelectorAll('[data-tab]')];
-function selectTab(id,scroll=false){if(id==='examples')id='discriminant';if(!tabs.some(b=>b.dataset.tab===id))id='start';tabs.forEach(b=>{const active=b.dataset.tab===id;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;document.getElementById(b.dataset.tab).hidden=!active;});if(scroll)document.getElementById('lessonAnchor').scrollIntoView({behavior:'instant'});}
+let previousTheory='start';
+function selectTab(route,scroll=false){
+ if(route==='examples')route='discriminant';
+ const target=document.getElementById(route),owner=target?.closest('.lesson');
+ let id=tabs.some(b=>b.dataset.tab===route)?route:owner?.id||'start';
+ if(id!=='practice')previousTheory=id;
+ tabs.forEach(b=>{const active=b.dataset.tab===id,panel=document.getElementById(b.dataset.tab);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;panel.hidden=!active;if(!active)panel.querySelectorAll('.worked-solution[open]').forEach(d=>d.open=false);});
+ if(scroll)(owner&&route!==id?target:document.getElementById('lessonAnchor')).scrollIntoView({behavior:'instant',block:'start'});
+}
+
 tabs.forEach(b=>{b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.tab);selectTab(b.dataset.tab,true)});b.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();let i=tabs.indexOf(b);i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[i].click();tabs[i].focus({preventScroll:true});});});
-selectTab(location.hash.slice(1));window.addEventListener('hashchange',()=>selectTab(location.hash.slice(1),true));
+selectTab(location.hash.slice(1),!!location.hash);window.addEventListener('hashchange',()=>selectTab(location.hash.slice(1),true));
 document.querySelectorAll('[data-coef]').forEach(b=>b.addEventListener('click',()=>{const host=document.getElementById('start');const active=host.dataset.focus!==b.dataset.coef;host.classList.toggle('coef-focus',active);host.dataset.focus=active?b.dataset.coef:'';document.querySelectorAll('[data-coef]').forEach(x=>x.setAttribute('aria-pressed',String(active&&x===b)));}));
+document.getElementById('backToTopic')?.addEventListener('click',()=>{history.pushState(null,'','#'+previousTheory);selectTab(previousTheory,true)});
 const range=document.getElementById('cRange'), graph=document.getElementById('graph');
 function draw(){const c=Number(range.value),D=16-4*c; document.getElementById('cOut').textContent=c;
 const X=x=>60+(x+2)*72,Y=y=>390-(y+6)*23;let s='';
