@@ -14,7 +14,8 @@ window.typesPractice = function(host, bank) {
   host.querySelectorAll('[data-task-number]').forEach(b=>b.onclick=()=>{index=+b.dataset.taskNumber;draw()});
   box.innerHTML=`${t.skill?`<p class="recap-skill">${t.skill}</p>`:''}<div class="practice-question">${t.q}</div>${t.visual?`<div class="practice-visual">${t.visual}</div>`:''}${t.audit?'<div class="audit-verdict tap-choices" aria-label="Есть ли ошибка?"></div>':''}<div class="focus-input"></div><button class="primary focus-check">Проверить</button><p class="feedback" aria-live="polite"></p>`;
   const input=box.querySelector('.focus-input');
-  if(t.kind==='fractionChain'){
+  if(t.kind==='numeratorBlank')input.innerHTML=`<div class="property-numerator-blank mx-equation">${MixedModels.frac(...t.source)}<span>=</span><span class="frac"><span><input type="number" min="0" step="1" data-field="number" aria-label="Пропущенный числитель"></span><span>${t.targetDen}</span></span></div>`;
+  else if(t.kind==='fractionChain'){
    let k=0;input.innerHTML='<div class="property-chain mx-equation">'+t.cells.map((pair,i)=>(i?'<span>=</span>':'')+'<span class="frac">'+pair.map((v,j)=>`<span>${v===null?`<input data-field="chain-${k++}" type="number" min="1" step="1" inputmode="numeric" aria-label="${j?'Знаменатель':'Числитель'} дроби ${i+1}">`:v}</span>`).join('')+'</span>').join('')+'</div>';
   }
   else if(t.kind==='property'){
@@ -56,7 +57,9 @@ window.typesPractice = function(host, bank) {
    if(host.closest('#mixedOperationsLesson,#mixedAdvancedLesson')&&!input.hidden&&['mixed','fraction','fractionOrWhole','number'].includes(t.kind)&&(!t.audit||auditPicked==='error')&&[...input.querySelectorAll('input')].some(el=>el.value.trim()==='')){box.querySelector('.feedback').className='feedback';box.querySelector('.feedback').textContent=t.audit?'Впиши исправленный вариант.':'Заполни все поля ответа.';return}
    let ok=false;
    if(t.kind==='fractionChain')ok=t.answer.every((v,i)=>value('chain-'+i)===v);
-   else if(t.kind==='property')ok=value('factor-n')===t.factor&&value('factor-d')===t.factor&&value('result-n')===t.answer[0]&&value('result-d')===t.answer[1];
+   else if(t.kind==='property'){
+    const k=value('factor-n');ok=t.anyDivisor?Number.isInteger(k)&&k>1&&value('factor-d')===k&&t.n%k===0&&t.d%k===0&&value('result-n')===t.n/k&&value('result-d')===t.d/k:k===t.factor&&value('factor-d')===t.factor&&value('result-n')===t.answer[0]&&value('result-d')===t.answer[1];
+   }
    else if(t.kind==='choice'||t.kind==='compare')ok=picked!==''&&picked===String(t.answer);
    else if(t.kind==='integerSet')ok=FractionExam.integerSetOK(input.querySelector('[data-field=integerSet]').value,t.answer);
    else if(t.kind==='mixed'){
