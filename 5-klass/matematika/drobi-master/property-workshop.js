@@ -32,8 +32,8 @@
  function worksheet(i){const sheet=P.worksheets[+i];$('propertySheetTitle').innerHTML=`<h3>${sheet.title}</h3>`;LessonBoard.list($('propertySheetBoard'),sheet.tasks)}
  const paint=section('property-paint','Покажи равную часть','Закрась','<div class="types-trainer" id="propertyPaintDeck"></div>');
  const invent=section('property-invent','Придумай равные дроби','Придумай','<div class="types-trainer" id="propertyInventDeck"></div>');
- // Put the concept and its immediate practice before the later applications.
- clock.after(reduction);reduction.after(kinds);kinds.after($('property-rule'));$('property-rule').after(paint);paint.after(invent);invent.after(sheets);sheets.after($('property-ray'));
+ // Start practice with pictures, equivalent notation and coordinates.
+ clock.after(paint);paint.after($('property-rule'));$('property-rule').after($('property-ray'));$('property-ray').after(reduction);reduction.after(kinds);kinds.after(invent);invent.after(sheets);
  // Sections now belong to the document; initialise their controls.
  modes($('propertySheetChoices'),P.worksheets.map((s,i)=>[i,['Знаменатель','Один шаг','Вычисления'][i]]),worksheet);worksheet(0);
  let paintIndex=0,selected=new Set(),paintSolved=new Set();
