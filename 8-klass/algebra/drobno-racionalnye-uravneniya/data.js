@@ -1,4 +1,3 @@
-/* Ordered, independently checked exercise banks. */
 window.RATIONAL_TASKS={
   "warmup": [
     {
@@ -452,15 +451,15 @@ window.RATIONAL_TASKS={
     },
     {
       "kind": "solve",
-      "eq": "(4*x+3)/(2*x-1)=3",
+      "eq": "(5-2*x)/(3*x+1)=-2",
       "excluded": [
-        "1/2"
+        "-1/3"
       ],
       "answer": [
-        "3"
+        "-7/4"
       ],
-      "multiplier": "2*x - 1",
-      "whole": "6 - 2*x=0",
+      "multiplier": "3*x+1",
+      "whole": "4*x+7=0",
       "level": ""
     }
   ],
