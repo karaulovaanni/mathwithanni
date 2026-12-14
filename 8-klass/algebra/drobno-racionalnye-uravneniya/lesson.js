@@ -10,6 +10,7 @@ const groups={
  one:[['1 · Дробь равна числу',T.one],['2 · Дробь равна нулю',T.zero]],
  same:[['Реши 10 уравнений',T.same]],common:[['Реши 10 уравнений',T.common]],
  quadratic:[['Найди допустимые корни',T.quadratic]],
+ traps:[['24 самостоятельных задания',window.RATIONAL_TRAP_PRACTICE]],
  practice:[['20 смешанных уравнений',T.mix],['10 решений: найди ошибку',T.errors]]
 };
 document.querySelectorAll('[data-deck]').forEach(host=>{
@@ -36,15 +37,16 @@ document.querySelectorAll('[data-deck]').forEach(host=>{
   function field(){
    const domain=stage===0;
    area.innerHTML=(stage===1&&!warm?'<div class="condition-line">ОДЗ проверена: '+(t.excluded.length?t.excluded.map(v=>'x ≠ '+m(v)).join('; '):'все действительные x')+'</div>':'')+
-    '<label>'+(domain?'Запрещённые значения x':'Все корни исходного уравнения')+'<input autocomplete="off" spellcheck="false" aria-label="'+(domain?'Запрещённые значения':'Корни уравнения')+'" placeholder="'+(warm?'Например: −2 или 1/3':'Например: −2; 1/3 или нет')+'"></label>'+
-    '<p class="input-note">'+(warm?'Дробь вводи через /, десятичную запятую тоже можно.':'Разделяй числа точкой с запятой. Если таких значений нет, напиши «нет». Корень: sqrt(13) или √13.')+'</p>'+
+    '<label>'+(domain?'Запрещённые значения x':t.kind==='simplify'?'Упрощённое выражение':'Все корни исходного уравнения')+'<input autocomplete="off" spellcheck="false" aria-label="'+(domain?'Запрещённые значения':t.kind==='simplify'?'Упрощённое выражение':'Корни уравнения')+'" placeholder="'+(!domain&&t.kind==='simplify'?'Например: x+2':warm?'Например: −2 или 1/3':'Например: −2; 1/3 или нет')+'"></label>'+
+    '<p class="input-note">'+(!domain&&t.kind==='simplify'?'Используй x, скобки и знак / для дроби. Если сокращать нечего, запиши исходную дробь.':warm?'Дробь вводи через /, десятичную запятую тоже можно.':'Разделяй числа точкой с запятой. Если таких значений нет, напиши «нет». Корень: sqrt(13) или √13.')+'</p>'+
     '<button class="check-answer">'+(domain?'Проверить ОДЗ':'Проверить ответ')+'</button>';
    const input=area.querySelector('input');
    area.querySelector('button').onclick=()=>{
+    if(!domain&&t.kind==='simplify'){if(!input.value.trim()){feedback('Запиши выражение для ответа.',false);return;}if(R.equal(input.value,t.simplified))finish();else feedback('Проверь: сокращаются общие множители, а не слагаемые. Учти знак противоположного знаменателя.',false);return;}
     let a;try{a=values(input.value);}catch{feedback('Введи числа без x и без знака ≠. Несколько чисел разделяй ;. Если значений нет, напиши «нет».',false);return;}
     const expected=(domain?t.excluded:t.answer).map(val);
     if(!same(a,expected)){feedback(domain?'Проверь каждый исходный знаменатель: при каких x он равен нулю?':warm?'Проверь: домножено ли каждое слагаемое в обеих частях? Учти минусы перед скобками, приведи подобные и подставь найденное число.':'Проверь вычисления, найди все кандидаты и исключи запрещённые значения.',false);return;}
-    if(domain&&t.kind==='solve'){stage=1;feedback('ОДЗ верна. Теперь реши уравнение и введи допустимые корни.',true);field();area.querySelector('input').focus();}else finish();
+    if(domain&&['solve','simplify'].includes(t.kind)){stage=1;feedback(t.kind==='simplify'?'ОДЗ верна. Теперь упрости выражение.':'ОДЗ верна. Теперь реши уравнение и введи допустимые корни.',true);field();area.querySelector('input').focus();}else finish();
    };
    input.onkeydown=e=>{if(e.key==='Enter')area.querySelector('button').click();};
   }
