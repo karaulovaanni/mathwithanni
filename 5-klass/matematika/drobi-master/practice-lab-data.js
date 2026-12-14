@@ -1,63 +1,60 @@
-/* Standard-sized numbers; difficulty comes from the operation and its structure. */
+/* Most results require reduction; varied expressions use ordinary-sized numbers. */
 (()=>{
  const P=FractionNext,M=MixedModels,F=M.frac,R=M.from,E=M.eq,C=P.compute;
  const denoms=[6,8,10,12,15,16,18,20,24];
+ const needsReduction=(n,d)=>n%d>0&&P.gcd(n,d)>1;
+ const goal=i=>i%6!==5?'reduce':i%12===5?'whole':'ready';
+ const matches=(n,d,g)=>g==='reduce'?needsReduction(n,d):g==='whole'?n%d===0:n%d>0&&P.gcd(n,d)===1;
  const pool=[];
  for(const d of denoms)for(const left of ['ordinary','mixed'])for(const right of ['ordinary','mixed'])for(const op of ['+','-']){
-  const nums=type=>{const out=[];for(let whole=type==='mixed'?1:0;whole<=3;whole++)for(const r of [...new Set([1,2,3,Math.floor(d/2)-1,Math.floor(d/2),Math.floor(d/2)+1,d-3,d-2,d-1])].filter(r=>r>0&&r<d))if(whole*d+r<100)out.push(whole*d+r);return out};
-  const aa=nums(left),bb=nums(right);
-  for(let i=0;i<aa.length;i++)for(let j=0;j<bb.length;j++){
-   const a=aa[i],b=bb[j];if(op==='-'&&a<b)continue;
-   const n=op==='+'?a+b:a-b,exchange=op==='+'?a%d+b%d>=d:a%d<b%d;
-   const whole=n%d===0,reduce=n%d>0&&P.gcd(n%d,d)>1;
-   pool.push({d,a,b,left,right,op,n,exchange,whole,reduce});
-  }
+  const nums=type=>{const out=[];for(let whole=type==='mixed'?1:0;whole<=3;whole++)for(let r=1;r<d;r++)if(whole*d+r<100)out.push(whole*d+r);return out};
+  for(const a of nums(left))for(const b of nums(right)){if(op==='-'&&a<b)continue;const n=op==='+'?a+b:a-b;pool.push({d,a,b,left,right,op,n,reduce:needsReduction(n,d)})}
  }
  function make(t){const q=`${t.left==='ordinary'?F(t.a,t.d):R(t.a,t.d)} ${t.op==='+'?'+':'−'} ${t.right==='ordinary'?F(t.b,t.d):R(t.b,t.d)}`,end=R(...P.norm(t.n,t.d));
   const steps=[q,`${F(t.a,t.d)} ${t.op==='+'?'+':'−'} ${F(t.b,t.d)}`,F(`${t.a} ${t.op==='+'?'+':'−'} ${t.b}`,t.d),F(t.n,t.d),end].filter((s,i,a)=>i===0||s!==a[i-1]);
   return {...C(t.d,[t.op,t.a,t.b]),q:E(q),meta:t,solution:steps.map((s,i)=>`<div class="nx-solution-row">${i?'<span>=</span>':''}${s}</div>`).join('')};
  }
- function take(list,count=24){const used=new Set(),out=[];for(let i=0;i<count;i++){
-  const d=denoms[Math.min(denoms.length-1,Math.floor(i*denoms.length/count))],feature=i%4;
-  let candidates=list.filter(t=>t.d===d&&!used.has(`${t.op}:${t.a}:${t.b}:${t.d}:${t.left}:${t.right}`));
-  if(!candidates.length)candidates=list.filter(t=>!used.has(`${t.op}:${t.a}:${t.b}:${t.d}:${t.left}:${t.right}`));
-  const preferred=candidates.filter(t=>feature===0?t.whole:feature===1?t.reduce:feature===2?t.exchange:!t.exchange&&!t.reduce&&!t.whole);
-  if(preferred.length)candidates=preferred;if(!candidates.length)break;
-  const t=candidates[(i*37+11)%candidates.length];used.add(`${t.op}:${t.a}:${t.b}:${t.d}:${t.left}:${t.right}`);out.push(make(t));
- }return out}
- function configurable({op='all',left='all',right='all',situation='all'}={}){
-  const allowed=pool.filter(t=>(op==='all'||t.op===op)&&(left==='all'||t.left===left)&&(right==='all'||t.right===right)&&(situation==='all'||(situation==='exchange'?t.exchange:!t.exchange)));
-  // Round-robin across operand types/actions, so “all” really includes all combinations.
-  const groups=[];for(const O of ['+','-'])for(const L of ['ordinary','mixed'])for(const Q of ['ordinary','mixed']){const g=allowed.filter(t=>t.op===O&&t.left===L&&t.right===Q);if(g.length)groups.push(take(g,24))}
-  return Array.from({length:24},(_,i)=>groups[i%groups.length][Math.floor(Math.floor(i/groups.length)*23/Math.max(1,Math.ceil(24/groups.length)-1))]);
+ function choose(list,i,count,used){const d=denoms[Math.min(denoms.length-1,Math.floor(i*denoms.length/count))],g=goal(i),key=t=>`${t.op}:${t.a}:${t.b}:${t.d}:${t.left}:${t.right}`;
+  let candidates=list.filter(t=>t.d===d&&matches(t.n,t.d,g)&&!used.has(key(t)));if(!candidates.length)candidates=list.filter(t=>matches(t.n,t.d,g)&&!used.has(key(t)));
+  const clean=candidates.filter(t=>P.gcd(t.a,t.d)===1&&P.gcd(t.b,t.d)===1);if(clean.length)candidates=clean;
+  if(!candidates.length)throw Error('No arithmetic candidate');const t=candidates[(i*43+17)%candidates.length];used.add(key(t));return make(t);
  }
+ function take(list,count=24){const used=new Set();return Array.from({length:count},(_,i)=>choose(list,i,count,used))}
+ function configurable({op='all',left='all',right='all'}={}){const groups=[];for(const O of ['+','-'])for(const L of ['ordinary','mixed'])for(const Q of ['ordinary','mixed']){if((op==='all'||op===O)&&(left==='all'||left===L)&&(right==='all'||right===Q))groups.push(pool.filter(t=>t.op===O&&t.left===L&&t.right===Q))}const used=new Set();return Array.from({length:24},(_,i)=>choose(groups[i%groups.length],i,24,used))}
  P.configurableArithmetic=configurable;
  P.plus=take(pool.filter(t=>t.left==='ordinary'&&t.right==='ordinary'&&t.a<t.d&&t.b<t.d&&t.op==='+'));
  P.minus=take(pool.filter(t=>t.left==='ordinary'&&t.right==='ordinary'&&t.a<t.d&&t.b<t.d&&t.op==='-'));
  P.sumsMixed=take(pool.filter(t=>t.left==='mixed'&&t.right==='mixed'&&t.op==='+'));
  P.differencesMixed=take(pool.filter(t=>t.left==='mixed'&&t.right==='mixed'&&t.op==='-'));
- P.combined=configurable({left:'mixed'});P.ordinaryMix=configurable({left:'ordinary',right:'ordinary'});P.generalArithmetic=configurable();
- const series=(count,build)=>Array.from({length:count},(_,i)=>{const d=denoms[Math.floor(i*denoms.length/count)],a=(3+i%3)*d+(i*5+1)%(d-1)+1,b=(1+i%2)*d+(i*3+2)%(d-1)+1,c=(i*7+3)%(d-1)+1;return build(d,a,b,c,i)});
- P.chainsArithmetic=series(18,(d,a,b,c)=>C(d,['+',['-',a,b],c]));
- P.bracketsArithmetic=series(18,(d,a,b,c)=>C(d,['-',a,['-',b,c]]));
- P.challenge=series(18,(d,a,b,c,i)=>C(d,i%2?['-',['+',a,c],['-',b,c]]:['-',a,['-',b,c]]));
- P.generalArithmetic=series(24,(d,a,b,c,i)=>C(d,i%2?['-',['+',a,c],b]:['+',['-',a,b],['+',c,1]]));
- P.phraseArithmetic=series(18,(d,a,b,c,i)=>{const asts=[['-',['+',a,b],c],['-',a,['-',b,c]],['+',['-',a,b],c]],answer=i%3,words=[`Из суммы ${R(a,d)} и ${R(b,d)} вычти ${F(c,d)}.`,`Из ${R(a,d)} вычти разность ${R(b,d)} и ${F(c,d)}.`,`К разности ${R(a,d)} и ${R(b,d)} прибавь ${F(c,d)}.`];return{...C(d,asts[answer]),kind:'phrase',q:words[answer]+'<p>Выбери запись и вычисли.</p>',options:asts.map(x=>E(P.showAst(x,d))),choice:String(answer)}});
- P.missingArithmetic=series(16,(d,a,b,c,i)=>({...C(d,i%2?['+',b,c]:['-',a,c]),q:i%2?E(`□ − ${F(c,d)}`,R(b,d)):E(`${F(c,d)} + □`,R(a,d))}));
- P.oddArithmetic=series(12,(d,a,b,c,i)=>{const n=2*d+(i*3+1)%(d-1)+1,options=[['+',n-c,c],['-',n+c,c],['-',n+b,b]],choice=i%4;options.splice(choice,0,['-',n+c,c-1]);return{...C(d,options[choice]),kind:'oddOne',q:'Три выражения дают одинаковый ответ. Выбери другое и вычисли его.',options:options.map(x=>E(P.showAst(x,d))),optionsAst:options,choice:String(choice)}});
-
- const auditBase=take(pool.filter(x=>x.reduce||x.n>=x.d),12);P.auditsArithmetic=Array.from({length:12},(_,i)=>{const t=auditBase[i],status=['valid','unfinished','error'][i%3],value=status==='valid'?R(...P.norm(t.n,t.d)):F(t.n+(status==='error'?1:0),t.d);return{...t,kind:'auditResult',q:E(P.showAst(t.ast,t.d),value),status}});
- P.arithmeticMatching=[6,8,12,15,18,24].map((d,i)=>Array.from({length:4},(_,j)=>C(d,i%2?['-',(j+4)*d+1,['+',d+2,j+1]]:['+',['+',(j+1)*d+1,d+2],j+1])));
- P.construction=[{d:8,cards:[11,5,3],n:13},{d:12,cards:[29,11,7],n:25},{d:15,cards:[37,19,8],n:26},{d:18,cards:[47,23,11],n:35},{d:20,cards:[59,31,17],n:45},{d:24,cards:[83,47,19],n:55}];
+ P.combined=configurable({left:'mixed'});P.ordinaryMix=configurable({left:'ordinary',right:'ordinary'});
+ const ev=x=>Array.isArray(x)?x[0]==='+'?ev(x[1])+ev(x[2]):ev(x[1])-ev(x[2]):x;
+ const nonnegative=x=>!Array.isArray(x)?x>=0:nonnegative(x[1])&&nonnegative(x[2])&&ev(x)>=0;
+ let seed=38127;const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};
+ const usedExpressions=new Set();
+ const patterns={
+  chain:[(a,b,c)=>['+',['+',a,b],c],(a,b,c)=>['-',['+',a,b],c],(a,b,c)=>['+',['-',a,b],c],(a,b,c)=>['-',['-',a,b],c]],
+  brackets:[(a,b,c)=>['+',a,['-',b,c]],(a,b,c)=>['-',a,['+',b,c]],(a,b,c)=>['-',['+',a,b],c],(a,b,c)=>['+',['-',a,b],c],(a,b,c)=>['-',a,['-',b,c]],(a,b,c)=>['+',a,['+',b,c]]],
+  hard:[(a,b,c,e)=>['-',['+',a,b],['-',c,e]],(a,b,c,e)=>['+',['-',a,b],['-',c,e]],(a,b,c,e)=>['-',a,['+',['-',b,c],e]],(a,b,c,e)=>['+',['+',a,b],['-',c,e]],(a,b,c,e)=>['-',['-',a,b],['-',c,e]],(a,b,c,e)=>['-',a,['-',b,['+',c,e]]]],
+  general:[(a,b,c)=>['+',['+',a,b],c],(a,b,c)=>['-',['+',a,b],c],(a,b,c)=>['+',a,['-',b,c]],(a,b,c,e)=>['-',['+',a,c],['-',b,e]],(a,b,c)=>['-',a,['+',b,c]],(a,b,c,e)=>['+',['-',a,b],['+',c,e]]]
+ };
+ function expressions(count,mode){return Array.from({length:count},(_,i)=>{const d=denoms[Math.floor(i*denoms.length/count)],pattern=i%patterns[mode].length;for(let tries=0;tries<10000;tries++){const a=(3+rand(4))*d+1+rand(d-1),b=(1+rand(2))*d+1+rand(d-1),c=(rand(2))*d+1+rand(d-1),e=1+rand(d-1),ast=patterns[mode][pattern](a,b,c,e),n=ev(ast);if(!nonnegative(ast)||!matches(n,d,goal(i)))continue;const key=d+':'+JSON.stringify(ast);if(usedExpressions.has(key))continue;usedExpressions.add(key);const task=C(d,ast);task.meta={pattern,mode,a,b,c,e};if(mode==='chain'){const plain=(x)=>Array.isArray(x)?`${plain(x[1])} ${x[0]==='+'?'+':'−'} ${R(x[2],d)}`:R(x,d);task.q=E(plain(ast));task.solution=task.solution.replace(P.showAst(ast,d),plain(ast))}return task}throw Error('No expression '+mode+':'+i)})}
+ P.chainsArithmetic=expressions(24,'chain');P.bracketsArithmetic=expressions(24,'brackets');P.challenge=expressions(24,'hard');P.generalArithmetic=expressions(24,'general');
+ P.phraseArithmetic=expressions(18,'brackets').map((t,i)=>{const {a,b,c}=t.meta,d=t.d,asts=[['+',['+',a,b],c],['-',['+',a,b],c],['+',a,['-',b,c]],['-',a,['+',b,c]],['-',a,['-',b,c]],['+',['-',a,b],c]],idx=asts.findIndex(x=>JSON.stringify(x)===JSON.stringify(t.ast));const words=[`К сумме ${R(a,d)} и ${R(b,d)} прибавь ${R(c,d)}.`,`Из суммы ${R(a,d)} и ${R(b,d)} вычти ${R(c,d)}.`,`К ${R(a,d)} прибавь разность ${R(b,d)} и ${R(c,d)}.`,`Из ${R(a,d)} вычти сумму ${R(b,d)} и ${R(c,d)}.`,`Из ${R(a,d)} вычти разность ${R(b,d)} и ${R(c,d)}.`,`К разности ${R(a,d)} и ${R(b,d)} прибавь ${R(c,d)}.`];const wrong=asts.filter((_,j)=>j!==idx).filter(x=>nonnegative(x)&&ev(x)!==t.n).filter((x,j,a)=>a.findIndex(y=>ev(y)===ev(x))===j);const options=[t.ast,...wrong.slice(0,2)],position=i%3;options.splice(position,0,options.shift());return{...t,kind:'phrase',q:words[idx]+'<p>Выбери запись и вычисли.</p>',options:options.map(x=>E(P.showAst(x,d))),choice:String(position)}});
+ // The unknown itself, rather than the displayed sum, must usually reduce.
+ P.missingArithmetic=take(pool.filter(t=>t.op==='-'),18).map((t,i)=>({...t,q:i%2?E(`□ + ${R(t.meta.b,t.d)}`,R(t.meta.a,t.d)):E(`${R(t.meta.b,t.d)} + □`,R(t.meta.a,t.d))}));
+ P.oddArithmetic=expressions(12,'general').map((t,i)=>{const d=t.d,target=t.n||2*d,n=target-1,k=1+i%(d-1),options=[['+',1,n-1],['-',n+k,k],['-',n+2*k,2*k]],choice=i%4;options.splice(choice,0,['-',target+k,k]);return{...C(d,options[choice]),kind:'oddOne',q:'Три выражения дают одинаковый ответ. Выбери другое и вычисли его.',options:options.map(x=>E(P.showAst(x,d))),optionsAst:options,choice:String(choice)}});
+ const auditBase=take(pool.filter(x=>x.reduce||x.n>=x.d),12);P.auditsArithmetic=auditBase.map((t,i)=>{const status=['valid','unfinished','error'][i%3],value=status==='valid'?R(...P.norm(t.n,t.d)):F(t.n+(status==='error'?1:0),t.d);return{...t,kind:'auditResult',q:E(P.showAst(t.ast,t.d),value),status}});
+ P.arithmeticMatching=Array.from({length:6},()=>{const out=[],seen=new Set();while(out.length<4)for(const t of expressions(4,'general')){const key=P.norm(t.n,t.d).join('/');if(!seen.has(key)){seen.add(key);out.push(t)}if(out.length===4)break}return out});
+ P.construction=[{d:8,cards:[11,5,2],n:14},{d:12,cards:[29,11,6],n:24},{d:15,cards:[37,19,7],n:25},{d:18,cards:[47,23,12],n:36},{d:20,cards:[59,31,16],n:44},{d:24,cards:[83,47,18],n:54}];
  P.ribbonOrders=[{d:12,cards:[17,11,8,7,5],target:30},{d:18,cards:[43,25,17,14,11],target:82},{d:24,cards:[35,29,17,13,7],target:71},{d:30,cards:[47,37,23,17,11],target:81},{d:8,cards:[19,13,9,7,3],target:35},{d:15,cards:[41,29,23,11,7],target:59},{d:20,cards:[53,37,29,17,11],target:99},{d:24,cards:[71,53,31,23,17],target:125}];
- P.storiesArithmetic=series(12,(d,a,b,c,i)=>{const t=C(d,i%3===0?['+',a,c]:i%3===1?['-',a,b]:['-',a+d,['+',b,c]]);if(i%3===2)a+=d;const texts=[`В кувшине было ${R(a,d)} л воды. Долили ${F(c,d)} л. Сколько воды стало?`,`Для картины приготовили ${R(a,d)} л краски. Израсходовали ${R(b,d)} л. Сколько осталось?`,`В мастерской было ${R(a,d)} м шнура. На первую подвеску ушло ${R(b,d)} м, на вторую — ${F(c,d)} м. Сколько шнура осталось?`];return{...t,q:texts[i%3]}});
+ P.storiesArithmetic=expressions(12,'chain').map(t=>{const {a,b,c,pattern}=t.meta,d=t.d,texts=[`Для декора приготовили ${R(a,d)} м шнура, затем принесли ещё ${R(b,d)} м и ${R(c,d)} м. Сколько шнура стало?`,`В двух ёмкостях было ${R(a,d)} л и ${R(b,d)} л воды. На полив израсходовали ${R(c,d)} л. Сколько осталось?`,`В мастерской было ${R(a,d)} л краски. Израсходовали ${R(b,d)} л, затем добавили ${R(c,d)} л. Сколько стало?`,`Из рулона длиной ${R(a,d)} м отрезали ${R(b,d)} м и ${R(c,d)} м. Сколько осталось?`];return{...t,q:texts[pattern]}});
  // Reuse the established pair renderer and its multiple-valid-answer validation.
  const pair=(a,b,c,d,D)=>({kind:'pair',a,b,c,d,...(D?{D}:{}),q:`${F(a,b)} <span class="nx-and">и</span> ${F(c,d)}`});
  const one=[[2,4],[3,6],[4,8],[5,10],[3,12],[6,12],[4,16],[5,15],[7,14],[8,24],[9,18],[10,20],[6,18],[4,20],[12,24],[7,21],[8,16],[9,27],[10,30],[12,36],[15,30],[16,32],[18,36],[20,40]];
  const both=[[2,3],[3,4],[4,6],[4,10],[6,8],[3,5],[5,6],[4,9],[6,9],[8,12],[5,8],[6,10],[9,12],[8,10],[10,15],[12,18],[8,18],[12,16],[10,12],[15,20],[9,15],[14,21],[12,20],[16,24]];
  P.onePair=one.map(([b,d],i)=>pair(i%(b-1)+1,b,(i*3+2)%(d-1)+1,d,d));
  P.bothPair=both.map(([b,d],i)=>pair((i*3+1)%(b-1)+1,b,(i*5+2)%(d-1)+1,d,b*d/P.gcd(b,d)));
- P.choosePair=both.map(([b,d],i)=>pair((i*5+2)%(b-1)+1,b,(i*7+1)%(d-1)+1,d));
+ P.choosePair=both.map(([b,d],i)=>{if(i%4===2)[b,d]=one[Math.floor(i/4)*3];return pair((i*5+2)%(b-1)+1,b,(i*7+1)%(d-1)+1,d)});
  P.doublePair=both.slice(0,12).map(([b,d],i)=>({...pair(i%(b-1)+1,b,(i*3+1)%(d-1)+1,d),kind:'doublePair'}));
  P.commonDenominatorChoices=both.map(([b,d],i)=>{const l=b*d/P.gcd(b,d),options=[b,d,l,2*l,l+b,l+d].filter((v,j,a)=>v<=96&&a.indexOf(v)===j).sort((a,b)=>a-b);return{kind:'multiples',b,d,options,q:`Для знаменателей <strong>${b}</strong> и <strong>${d}</strong> выбери все подходящие общие знаменатели.`}});
  const dockPairs=both.slice(0,12);P.commonDock=dockPairs.map(([b,d],i)=>{const a=i%(b-1)+1,c=(i+1)%(d-1)+1,D=b*d/P.gcd(b,d);return{a,b,c,d,left:[[a*D/b,D],[a*2*D/b,2*D],[a*D/b+1,D]],right:[[c*2*D/d,2*D],[c*D/d+1,D],[c*D/d,D]]}});
