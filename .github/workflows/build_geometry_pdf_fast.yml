@@ -1,0 +1,27 @@
+name: Build geometry PDF (remote compiler)
+on:
+  push:
+    paths:
+      - ".github/workflows/build_geometry_pdf_fast.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile PDF
+        shell: bash
+        run: |
+          set -e
+          OUT="resources/geometry7/exterior_angle_advanced_worksheet.pdf"
+          URL="https://latexonline.cc/compile?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkaraulovaanni%2Fmathwithanni%2Fmain%2Fresources%2Fgeometry7%2Fexterior_angle_advanced_worksheet.tex"
+          curl -L --fail --retry 2 --max-time 180 "$URL" -o "$OUT"
+          file "$OUT"
+          test "$(wc -c < "$OUT")" -gt 10000
+          head -c 4 "$OUT" | grep -q '^%PDF'
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Build exterior-angle worksheet PDF"
+          file_pattern: "resources/geometry7/exterior_angle_advanced_worksheet.pdf"
