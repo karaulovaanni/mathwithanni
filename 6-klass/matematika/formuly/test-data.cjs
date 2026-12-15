@@ -7,7 +7,7 @@ geometryRecall:[48,14,8,5.4,109.9,.314],
 geometryPractice:[123.25,7200,1.44,62,34,12,21.98,9],
 geometryTrainer:[31.2,23,11.2,182.25,62.8,7.065,32,11,2.5,1.2246,28.26,26],
 motionPractice:[144,12,36,150,16.8,2.1,18,72],
-motionTrainer:[10.5,150,3.5,240,5,60,80,10,2.25,1.5,48,18],
+motionTrainer:[165,4,10.5,150,3.5,240,5,60,80,10,2.25,1.5,48,18,12,27],
 shoppingPractice:[396,269.5,10,48,35,67.5,108,324],
 shoppingTrainer:[132,66.5,1.75,740,8,143.5,128.5,210,537,144,800,84]
 };
@@ -15,6 +15,7 @@ let n=0;for(const [key,answers] of Object.entries(expected)){
 assert.equal(D[key].length,answers.length,key);
 D[key].forEach((raw,i)=>{const q=raw.task||raw;assert.ok(Math.abs(q.answer-answers[i])<1e-8,`${key}[${i}] ${q.answer} ≠ ${answers[i]}`);assert.ok(q.text&&q.unit&&q.hint);assert.ok(Number.isFinite(q.answer)&&q.answer>0);n++;});
 }
+for(const c of D.geometryCutouts){assert.equal(c.area,c.width*c.height-c.cutWidth*c.cutHeight);assert.equal(c.perimeter,c.kind==='notch'?2*(c.width+c.height)+2*c.cutWidth:2*(c.width+c.height));assert.ok(c.hintArea&&c.hintPerimeter);}
 const tableKeys={motion:[81,60,1.75,2,9,24],shopping:[185,67.5,.75,238,420,14]};
 for(const key of Object.keys(tableKeys)){D.tables[key].forEach((r,i)=>{assert.equal(r.answer,tableKeys[key][i]);assert.equal(r.cells.filter(c=>c.includes('?')).length,1);n++;});}
 for(const type of ['motion','shopping'])for(const q of D.choices[type]){assert.ok(q.correct>=0&&q.correct<q.options.length);assert.equal(new Set(q.options).size,q.options.length);n++;}
