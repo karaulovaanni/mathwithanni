@@ -728,140 +728,144 @@ window.RATIONAL_TASKS={
   "common": [
     {
       "kind": "solve",
-      "eq": "1/x+1/(2*x)=3",
+      "eq": "(2*x-3)/(x+4)=(2*x+5)/(x-2)",
       "excluded": [
-        "0"
+        "-4",
+        "2"
       ],
       "answer": [
-        "1/2"
+        "-7/10"
       ],
-      "multiplier": "2*x",
-      "whole": "3 - 6*x=0",
+      "multiplier": "(x+4)*(x-2)",
+      "whole": "-20*x-14=0",
       "level": ""
     },
     {
       "kind": "solve",
-      "eq": "3/x-1/(2*x)=5",
+      "eq": "3/(2*x)-1/(x+1)=1",
       "excluded": [
+        "-1",
         "0"
       ],
       "answer": [
-        "1/2"
-      ],
-      "multiplier": "2*x",
-      "whole": "5 - 10*x=0",
-      "level": ""
-    },
-    {
-      "kind": "solve",
-      "eq": "4/x=2/(x+3)",
-      "excluded": [
-        "-3",
-        "0"
-      ],
-      "answer": [
-        "-6"
-      ],
-      "multiplier": "x^2 + 3*x",
-      "whole": "2*x + 12=0",
-      "level": ""
-    },
-    {
-      "kind": "solve",
-      "eq": "2/(x-1)=1/(x+2)",
-      "excluded": [
-        "-2",
+        "-3/2",
         "1"
       ],
-      "answer": [
-        "-5"
-      ],
-      "multiplier": "x^2 + x - 2",
-      "whole": "x + 5=0",
+      "multiplier": "2*x*(x+1)",
+      "whole": "-2*x^2-x+3=0",
       "level": ""
     },
     {
       "kind": "solve",
-      "eq": "2/(x+1)=5/(x-2)",
+      "eq": "(3*x-2)/(x-5)-4/(5-x)=2",
       "excluded": [
-        "-1",
-        "2"
+        "5"
       ],
       "answer": [
-        "-3"
+        "-12"
       ],
-      "multiplier": "x^2 - x - 2",
-      "whole": "-3*x - 9=0",
+      "multiplier": "x-5",
+      "whole": "x+12=0",
       "level": ""
     },
     {
       "kind": "solve",
-      "eq": "1/(x-2)+2/(x+2)=0",
+      "eq": "2/(x-4)+3/(x+4)=15/(x^2-16)",
       "excluded": [
-        "-2",
-        "2"
+        "-4",
+        "4"
       ],
       "answer": [
-        "2/3"
+        "19/5"
       ],
-      "multiplier": "x^2 - 4",
-      "whole": "3*x - 2=0",
+      "multiplier": "(x-4)*(x+4)",
+      "whole": "5*x-19=0",
       "level": ""
     },
     {
       "kind": "solve",
-      "eq": "2/(x-3)-1/(x+1)=0",
+      "eq": "(x^2-2*x)/(x^2-9)=(x+1)/(x-3)",
       "excluded": [
-        "-1",
+        "-3",
         "3"
       ],
       "answer": [
-        "-5"
+        "-1/2"
       ],
-      "multiplier": "x^2 - 2*x - 3",
-      "whole": "x + 5=0",
+      "multiplier": "(x-3)*(x+3)",
+      "whole": "-6*x-3=0",
       "level": ""
     },
     {
       "kind": "solve",
-      "eq": "3/(x-2)+1/(x+2)=0",
-      "excluded": [
-        "-2",
-        "2"
-      ],
-      "answer": [
-        "-1"
-      ],
-      "multiplier": "x^2 - 4",
-      "whole": "4*x + 4=0",
-      "level": ""
-    },
-    {
-      "kind": "solve",
-      "eq": "(x+1)/(x-2)=(x+3)/(x+2)",
-      "excluded": [
-        "-2",
-        "2"
-      ],
-      "answer": [
-        "-4"
-      ],
-      "multiplier": "x^2 - 4",
-      "whole": "2*x + 8=0",
-      "level": ""
-    },
-    {
-      "kind": "solve",
-      "eq": "(x+2)/(x-1)=x/(x+3)",
+      "eq": "(x-1)/(x+3)+2/(x-3)=1",
       "excluded": [
         "-3",
+        "3"
+      ],
+      "answer": [
+        "9"
+      ],
+      "multiplier": "(x+3)*(x-3)",
+      "whole": "18-2*x=0",
+      "level": ""
+    },
+    {
+      "kind": "solve",
+      "eq": "(x^2-4)/(x-2)=(-2*x+1)/(2-x)",
+      "excluded": [
+        "2"
+      ],
+      "answer": [
+        "-1",
+        "3"
+      ],
+      "multiplier": "x-2",
+      "whole": "x^2-2*x-3=0",
+      "level": ""
+    },
+    {
+      "kind": "solve",
+      "eq": "(x+1)/(2*x-1)=(3*x-2)/(x+2)",
+      "excluded": [
+        "-2",
+        "1/2"
+      ],
+      "answer": [
+        "0",
+        "2"
+      ],
+      "multiplier": "(2*x-1)*(x+2)",
+      "whole": "-5*x^2+10*x=0",
+      "level": ""
+    },
+    {
+      "kind": "solve",
+      "eq": "(2*x^2-5*x-3)/(x^2-9)=(x+2)/(x+3)",
+      "excluded": [
+        "-3",
+        "3"
+      ],
+      "answer": [
+        "1"
+      ],
+      "multiplier": "(x-3)*(x+3)",
+      "whole": "x^2-4*x+3=0",
+      "level": ""
+    },
+    {
+      "kind": "solve",
+      "eq": "(x+2)/(x-1)+(2*x-1)/(x+2)=4",
+      "excluded": [
+        "-2",
         "1"
       ],
       "answer": [
-        "-1"
+        "(-3-sqrt(61))/2",
+        "(-3+sqrt(61))/2"
       ],
-      "multiplier": "x^2 + 2*x - 3",
-      "whole": "6*x + 6=0",
+      "multiplier": "(x-1)*(x+2)",
+      "whole": "-x^2-3*x+13=0",
       "level": ""
     }
   ],
