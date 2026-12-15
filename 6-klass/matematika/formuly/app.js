@@ -14,24 +14,28 @@ function figure(kind,labels){let content='';if(kind==='rect'||kind==='square'){l
 function recall(){return D.geometryRecall.map(c=>`<article class="recall-card"><div class="recall-head"><div><span class="eyebrow">ВСПОМИНАЕМ В ЗАДАЧЕ</span><h3>${c.title}</h3></div>${figure(c.kind,c.labels)}</div><p class="task-text">${mathText(c.task.text)}</p>${field(c.task,'q'+(++serial))}<details class="formula-reminder"><summary>Вспомнить формулу</summary><div class="formula">${c.formula}</div><p>${c.note}</p></details></article>`).join('');}
 
 function cutoutSvg(c){
-  const u=24,x=78,y=48,w=c.width*u,h=c.height*u,a=c.cutWidth*u,b=c.cutHeight*u;
+  const u=21,x=88,y=50,w=c.width*u,h=c.height*u,a=c.cutWidth*u,b=c.cutHeight*u;
+  const right=x+w,bottom=y+h;
   let outline='',ghost='',labels='';
   const label=(px,py,value,anchor)=>'<text x="'+px+'" y="'+py+'" text-anchor="'+(anchor||'middle')+'">'+E(String(value))+'</text>';
   if(c.kind==='upper'){
-    outline='M'+x+' '+y+'H'+(x+w-a)+'V'+(y+b)+'H'+(x+w)+'V'+(y+h)+'H'+x+'Z';
-    ghost='M'+(x+w-a)+' '+y+'H'+(x+w)+'V'+(y+b);
-    labels=label(x+w-a/2,y+b+27,c.cutWidth+' см')+label(x+w-a-16,y+b/2+6,c.cutHeight+' см','end');
+    outline='M'+x+' '+y+'H'+(right-a)+'V'+(y+b)+'H'+right+'V'+bottom+'H'+x+'Z';
+    ghost='M'+(right-a)+' '+y+'H'+right+'V'+(y+b);
+    labels=label(right-a/2,y+b+27,c.cutWidth+' см')+label(right-a-12,y+b/2+7,c.cutHeight+' см','end');
   }else if(c.kind==='notch'){
     const top=c.offset*u;
-    outline='M'+x+' '+y+'H'+(x+w)+'V'+(y+top)+'H'+(x+w-a)+'V'+(y+top+b)+'H'+(x+w)+'V'+(y+h)+'H'+x+'Z';
-    ghost='M'+(x+w)+' '+(y+top)+'V'+(y+top+b);
-    labels=label(x+w-a/2,y+top-8,c.cutWidth+' см')+label(x+w-a-12,y+top+b/2+5,c.cutHeight+' см','end');
+    outline='M'+x+' '+y+'H'+right+'V'+(y+top)+'H'+(right-a)+'V'+(y+top+b)+'H'+right+'V'+bottom+'H'+x+'Z';
+    ghost='M'+right+' '+(y+top)+'V'+(y+top+b);
+    labels=label(right-a/2,y+top-10,c.cutWidth+' см')+label(right-a-10,y+top+b/2+7,c.cutHeight+' см','end');
+  }else if(c.kind==='bottom'){
+    const side=(w-a)/2,innerLeft=x+side,innerRight=innerLeft+a;
+    outline='M'+x+' '+y+'H'+right+'V'+bottom+'H'+innerRight+'V'+(bottom-b)+'H'+innerLeft+'V'+bottom+'H'+x+'Z';
+    ghost='M'+innerLeft+' '+bottom+'H'+innerRight;
+    labels=label(innerLeft+a/2,bottom-b-12,c.cutWidth+' см')+label(innerLeft+12,bottom-b/2+7,c.cutHeight+' см','start');
   }else{
-    outline='M'+x+' '+y+'H'+(x+w)+'V'+(y+h-b)+'H'+(x+w-a)+'V'+(y+h)+'H'+x+'Z';
-    ghost='M'+(x+w-a)+' '+(y+h)+'H'+(x+w)+'V'+(y+h-b);
-    labels=label(x+(w-a)/2,y+h+27,(c.width-c.cutWidth)+' см')+label(x+w+12,y+(h-b)/2,c.height-c.cutHeight+' см','start')+label(x+w-a/2,y+h-b-8,c.cutWidth+' см');
+    throw Error('Неизвестный вид выреза: '+c.kind);
   }
-  return '<svg class="cutout-svg" viewBox="0 0 440 285" role="img" aria-label="Составная прямоугольная фигура. Размеры указаны на чертеже."><path d="'+outline+'" fill="#e9e1f4" stroke="#907daf" stroke-width="3" stroke-linejoin="round"/><path d="'+ghost+'" fill="none" stroke="#b8afc3" stroke-dasharray="6 6" stroke-width="2"/>'+label(x+w/2,y-18,c.width+' см')+label(x-16,y+h/2,c.height+' см','end')+labels+'</svg>';
+  return '<svg class="cutout-svg" viewBox="0 0 450 310" role="img" aria-label="Составная прямоугольная фигура. Размеры указаны на чертеже."><path d="'+outline+'" fill="#e9e1f4" stroke="#907daf" stroke-width="3" stroke-linejoin="round"/><path d="'+ghost+'" fill="none" stroke="#b8afc3" stroke-dasharray="6 6" stroke-width="2"/>'+label(x+w/2,y-19,c.width+' см')+label(x-18,y+h/2,c.height+' см','end')+labels+'</svg>';
 }
 function cutoutCards(){
   const cards=D.geometryCutouts.map((c,i)=>{
