@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=16mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{tikz}
+\usepackage{xcolor,enumitem,multicol,fancyhdr}
+\usepackage{array}
+\definecolor{rose}{HTML}{B65B82}
+\definecolor{ink}{HTML}{493843}
+\definecolor{pale}{HTML}{FAF0F4}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=1pt,topsep=2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{rose} МАТЕМАСТЕРСКАЯ / 7 КЛАСС}
+\fancyhead[R]{\small\color{gray} Геометрия}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[1]{\vspace{4pt}{\Large\bfseries\color{rose}#1}\par\vspace{2pt}\hrule\vspace{8pt}}
+\newcommand{\prob}[2]{{\bfseries\textcolor{rose}{№ #1.} #2}\par}
+\newcommand{\gapline}{\vspace{1.5em}}
+\newcommand{\rulebox}[1]{\par\noindent\fcolorbox{rose}{pale}{\begin{minipage}{0.94\linewidth}#1\end{minipage}}\par}
+\begin{document}
+{\small\textcolor{rose}{ТЕОРИЯ + ПРАКТИКА + ДОКАЗАТЕЛЬСТВА}}\par
+{\Huge\bfseries Внешний угол треугольника}\par
+{\large Геометрия, 7 класс \quad «Математическая вертикаль»}\par
+\vspace{3mm}
+\sect{1. Вспоминаем теорию}
+\textbf{Внешний угол} треугольника --- угол, смежный с одним из его внутренних углов. В каждой вершине можно построить два внешних угла.
+\begin{center}
+\begin{tikzpicture}[scale=1.0,thick]
+\coordinate (A) at (0,0);\coordinate (B) at (2.1,2.1);\coordinate (C) at (4.8,0);\coordinate (D) at (6.6,0);
+\draw (A)--(B)--(C)--(A) (C)--(D);
+\fill[rose] (A) circle (1.4pt) (B) circle (1.4pt) (C) circle (1.4pt);
+\node[below] at (A){$A$};\node[above] at (B){$B$};\node[below] at (C){$C$};\node[below] at (D){$D$};
+\draw[rose,very thick] (5.32,0) arc[start angle=0,end angle=142,radius=.52];
+\node[rose] at (5.35,1.05){$\angle BCD$};
+\node at (.67,.24){$\alpha$};\node at (2.25,1.66){$\beta$};
+\node at (4.14,.28){$\gamma$};
+\end{tikzpicture}
+\end{center}
+\rulebox{\textbf{Теорема о внешнем угле:}\quad
+$\angle BCD=\angle BAC+\angle ABC=\alpha+\beta$.\\[2pt]
+\textbf{Следствия:}\quad внешний угол больше каждого из двух внутренних, не смежных с ним; $\angle BCD+\angle ACB=180^\circ$.}
+\textbf{Почему это верно?} Внутренние углы треугольника дают $180^\circ$; внутренний угол при $C$ и внешний при $C$ также дают $180^\circ$. Вычитая равные части, получаем теорему.
+
+\vspace{3mm}
+\begin{minipage}[t]{.49\textwidth}
+\textbf{Что пригодится из пройденного}
+\begin{itemize}[leftmargin=14pt]
+\item сумма углов треугольника --- $180^\circ$;
+\item смежные углы --- $180^\circ$;
+\item вертикальные углы равны;
+\item углы при основании равнобедренного треугольника равны;
+\item биссектриса делит угол пополам.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\textwidth}
+\textbf{Признаки равенства}
+\begin{enumerate}[label=\Roman*.]
+\item Две стороны и угол между ними.
+\item Сторона и два прилежащих угла.
+\item Три стороны.
+\end{enumerate}
+\textit{В доказательстве называй конкретные равные элементы.}
+\end{minipage}
+\sect{2. Проверяем понимание}
+\prob{1}{Верно или неверно? Для неверного утверждения приведи пояснение.}
+\begin{enumerate}[label=\alph*)]
+\item Внешний угол треугольника всегда тупой.
+\item Внешний и смежный с ним внутренний угол в сумме равны $180^\circ$.
+\item Внешний угол больше каждого внутреннего, не смежного с ним.
+\item Внешний угол может равняться внутреннему, не смежному с ним.
+\item При каждой вершине треугольника можно построить два внешних угла.
+\item Если внешние углы при двух вершинах равны, то треугольник равнобедренный.
+\end{enumerate}
+\prob{2}{Два способа решить задачу по чертежу.}
+В $\triangle ABC$ даны $\angle A=43^\circ$, $\angle B=69^\circ$; сторона $AC$ продолжена за $C$ до $D$. Найди $\angle ACB$ и $\angle BCD$ двумя способами.
+\begin{center}
+\begin{tikzpicture}[scale=.84,thick]
+\coordinate (A) at (0,0);\coordinate (B) at (2,2.25);\coordinate (C) at (5.0,0);\coordinate (D) at (6.5,0);
+\draw (A)--(B)--(C)--(A) (C)--(D);
+\node[below] at (A){$A$};\node[above] at (B){$B$};\node[below] at (C){$C$};\node[below] at (D){$D$};
+\node at (.88,.30){$43^\circ$};\node at (2.07,1.61){$69^\circ$};
+\draw[rose,very thick] (5.48,0) arc[start angle=0,end angle=145,radius=.48];
+\node[rose] at (5.63,.90){$?$};
+\end{tikzpicture}
+\end{center}
+\sect{3. Уверенная отработка}
+\prob{3}{Отношение углов.}
+Внешний угол при вершине $C$ равен $147^\circ$. Внутренние углы при $A$ и $B$ относятся как $4:3$. Найди все внутренние углы.
+
+\prob{4}{Три внешних угла.}
+Внешние углы при вершинах $A$ и $B$ равны $133^\circ$ и $121^\circ$. Найди все внутренние углы и внешний угол при вершине $C$.
+
+\prob{5}{Равнобедренный треугольник.}
+В $\triangle ABC$ известно, что $AB=AC$. Сторона $BC$ продолжена за $C$; внешний угол при $C$ равен $128^\circ$. Найди все внутренние углы.
+
+\prob{6}{Ловушка в условии.}
+Может ли в треугольнике угол $A$ быть равен $83^\circ$, если внешний угол при вершине $C$ равен $79^\circ$? Обоснуй ответ, не рисуя чертёж.
+
+\newpage
+\sect{4. Смешанные задачи на готовых чертежах}
+\prob{7}{Внешний угол и биссектриса.}
+В $\triangle ABC$ отрезок $AD$ --- биссектриса, $D\in BC$. Даны $\angle BAD=31^\circ$, $\angle ADB=116^\circ$. Найди $\angle ABC$, $\angle ACB$, $\angle ADC$.
+\begin{center}
+\begin{tikzpicture}[scale=.83,thick]
+\coordinate (A) at (3.4,2.65);\coordinate (B) at (0,0);\coordinate (C) at (6.1,0);\coordinate (D) at (2.25,0);
+\draw (A)--(B)--(C)--(A)--(D);
+\foreach \p/\where in {A/above,B/below,C/below,D/below}{\node[\where] at (\p){$\p$};}
+\node[rose] at (3.0,1.58){$31^\circ$};\node[rose] at (1.72,.38){$116^\circ$};
+\draw[rose] (3.02,2.34) arc[start angle=219,end angle=242,radius=.42];
+\draw[rose] (3.16,2.27) arc[start angle=242,end angle=266,radius=.42];
+\end{tikzpicture}
+\end{center}
+\prob{8}{Биссектриса из другой вершины.}
+В $\triangle ABC$ проведена биссектриса $BD$, $D\in AC$. Известно, что $\angle ABD=24^\circ$, $\angle ADB=102^\circ$. Найди все углы треугольника $ABC$ и внешний угол при $C$. \textit{Построй чертёж.}
+
+\prob{9}{Медиана к основанию и внешний угол.}
+В равнобедренном $\triangle ABC$ ($AB=AC$) точка $M$ --- середина $BC$, а сторона $BC$ продолжена за $C$ до $D$. $\angle ACD=118^\circ$. Найди $\angle BAM$ и докажи, что $AM\perp BC$.
+\begin{center}
+\begin{tikzpicture}[scale=.88,thick]
+\coordinate (A) at (3,2.55);\coordinate (B) at (.6,0);\coordinate (C) at (5.4,0);\coordinate (M) at (3,0);\coordinate (D) at (6.9,0);
+\draw (B)--(A)--(C)--(D) (B)--(C) (A)--(M);
+\foreach \p/\where in {A/above,B/below,C/below,M/below,D/below}{\node[\where] at (\p){$\p$};}
+\draw[rose,very thick] (5.92,0) arc[start angle=0,end angle=136,radius=.52];
+\node[rose] at (6.0,.95){$118^\circ$};
+\draw[rose] (1.6,1.13)--(1.75,1.25) (4.23,1.25)--(4.38,1.13);
+\draw[rose] (1.75,-.10)--(1.75,.10) (4.2,-.10)--(4.2,.10);
+\end{tikzpicture}
+\end{center}
+\prob{10}{Вертикальные углы + I признак равенства.}
+Отрезки $AC$ и $BD$ пересекаются в точке $O$. Известно, что $AO=OC$, $BO=OD$, $\angle BAO=51^\circ$, $\angle ABO=47^\circ$. Докажи, что $AB=CD$. Сторона $OC$ продолжена за точку $C$ до $E$. Найди внешний угол $\angle DCE$ треугольника $COD$.
+\begin{center}
+\begin{tikzpicture}[scale=.79,thick]
+\coordinate (A) at (.3,2);\coordinate (B) at (.3,0);\coordinate (O) at (3.2,1);\coordinate (D) at (6.1,2);\coordinate (C) at (6.1,0);\coordinate (E) at (7.4,-.45);
+\draw (A)--(B) (D)--(C) (A)--(C)--(E) (B)--(D);
+\foreach \p/\where in {A/above,B/below,C/below,D/above,O/above,E/right}{\node[\where] at (\p){$\p$};}
+\node at (1.04,1.72){$51^\circ$};\node at (1.03,.30){$47^\circ$};
+\draw[rose] (1.62,1.62)--(1.67,1.77) (4.65,.45)--(4.70,.60);
+\draw[rose] (1.63,.40)--(1.68,.22) (4.66,1.62)--(4.71,1.80);
+\end{tikzpicture}
+\end{center}
+\newpage
+\sect{5. Задачи уровня «Математической вертикали»}
+\prob{11}{Биссектриса при основании.}
+В равнобедренном $\triangle ABC$ ($AB=AC$) биссектриса $BD$ пересекает $AC$ в точке $D$. Внешний угол при $C$ равен $112^\circ$. Найди $\angle BDC$ и $\angle ADB$. \textit{Построй чертёж.}
+
+\prob{12}{Пересечение двух биссектрис.}
+В $\triangle ABC$ биссектрисы углов $A$ и $B$ пересекаются в точке $O$. Дано $\angle A=54^\circ$, $\angle B=66^\circ$. Найди $\angle AOB$. Объясни каждый шаг.
+
+\prob{13}{Равные треугольники внутри четырёхугольника.}
+В четырёхугольнике $ABCD$ точки $B$ и $D$ лежат по разные стороны от $AC$. Известно, что $AB=AD$, а $AC$ --- биссектриса $\angle BAD$. Сторона $AC$ продолжена за $C$ до $E$; $\angle BCE=112^\circ$. Докажи равенство $\triangle ABC$ и $\triangle ADC$. Найди $\angle BCD$.
+\begin{center}
+\begin{tikzpicture}[scale=.89,thick]
+\coordinate (A) at (.6,1.65);\coordinate (B) at (2.45,3.04);\coordinate (C) at (5.8,1.65);\coordinate (D) at (2.45,.26);\coordinate (E) at (7.4,1.65);
+\draw (A)--(B)--(C)--(D)--(A) (A)--(C)--(E);
+\foreach \p/\where in {A/left,B/above,C/above,D/below,E/right}{\node[\where] at (\p){$\p$};}
+\draw[rose] (1.51,2.25)--(1.62,2.12) (1.51,1.05)--(1.62,1.18);
+\draw[rose] (1.12,1.65) arc[start angle=0,end angle=36,radius=.52];
+\draw[rose] (1.12,1.65) arc[start angle=0,end angle=-36,radius=.52];
+\draw[rose,very thick] (6.29,1.65) arc[start angle=0,end angle=155,radius=.49];
+\node[rose] at (6.11,2.59){$112^\circ$};
+\end{tikzpicture}
+\end{center}
+\prob{14}{Хватает ли данных для равенства треугольников?}
+Для каждой пары $\triangle ABC$ и $\triangle DEF$ ответь «да» или «нет». Если да, укажи признак и равные элементы; если нет, объясни, чего не хватает.
+\begin{enumerate}[label=\alph*)]
+\item $AB=DE$, $AC=DF$, $\angle ABC=\angle DEF$.
+\item $\angle A=\angle D$, $\angle B=\angle E$, $AC=DF$.
+\item $\angle A=\angle D$, $\angle B=\angle E$, $\angle C=\angle F$.
+\item $AB=DE$, $BC=EF$, $AC=DF$.
+\end{enumerate}
+\prob{15}{Обратная задача на равнобедренный треугольник.}
+Докажи: если внешние углы при вершинах $B$ и $C$ треугольника $ABC$ равны, то $AB=AC$.
+
+\prob{16}{Теорема не только для вычислений.}
+Докажи, что каждый внешний угол треугольника больше каждого внутреннего угла, не смежного с ним. Почему строгое неравенство обязательно?
+\newpage
+\sect{6. Повышенная сложность}
+\prob{17}{Внешний угол + равенство треугольников.}
+В равнобедренном $\triangle ABC$ с $AB=AC$ внешний угол при вершине $B$ равен $116^\circ$. На сторонах $AB$ и $AC$ взяты точки $M$ и $N$ соответственно так, что $AM=AN$. Найди $\angle BAC$ и докажи $BN=CM$.
+\begin{center}
+\begin{tikzpicture}[scale=.84,thick]
+\coordinate (A) at (3.3,2.9);\coordinate (B) at (0,0);\coordinate (C) at (6.6,0);
+\coordinate (M) at (2.02,1.78);\coordinate (N) at (4.58,1.78);\coordinate (D) at (-1.35,0);
+\draw (A)--(B)--(C)--(A) (B)--(D) (B)--(N) (C)--(M);
+\foreach \p/\where in {A/above,B/below,C/below,M/left,N/right,D/below}{\node[\where] at (\p){$\p$};}
+\draw[rose] (1.58,1.45)--(1.77,1.62) (4.83,1.62)--(5.02,1.45);
+\draw[rose,very thick] (-.45,0) arc[start angle=180,end angle=43,radius=.45];
+\node[rose] at (-.58,.72){$116^\circ$};
+\end{tikzpicture}
+\end{center}
+\prob{18}{Задача на доказательство со вспомогательной точкой.}
+Внутри треугольника $ABC$ выбрана точка $O$. Докажи, что $\angle AOC>\angle ABC$. Чертёж построй самостоятельно. \textit{Постарайся использовать теорему о внешнем угле дважды.}
+
+\prob{19}{Сумма внешних углов.}
+При каждой вершине произвольного треугольника отметили по одному внешнему углу. Докажи, что их сумма равна $360^\circ$. Зависит ли ответ от формы треугольника?
+
+\vspace{8mm}
+\textbf{Место для самостоятельных выводов:}\par\vspace{1mm}
+\hrule\vspace{12mm}\hrule\vspace{12mm}\hrule
+\newpage
+\sect{Ответы и краткие решения для преподавателя}
+{\small Не показывать ученице до завершения самостоятельной работы.}
+\begin{enumerate}[leftmargin=*,label=\textcolor{rose}{\textbf{№ \arabic*.}},itemsep=5pt]
+\item а) Н; б) В; в) В; г) Н, так как внешний угол строго больше каждого несмежного внутреннего; д) В; е) В.
+\item $\angle C=180^\circ-43^\circ-69^\circ=68^\circ$. Внешний: $112^\circ$. Проверка: $43^\circ+69^\circ=112^\circ$.
+\item $4x+3x=147^\circ$, $x=21^\circ$. Углы $A=84^\circ$, $B=63^\circ$, $C=33^\circ$.
+\item $A=47^\circ$, $B=59^\circ$, $C=74^\circ$; внешний при $C=106^\circ$.
+\item $C=180^\circ-128^\circ=52^\circ$. $B=C=52^\circ$, $A=76^\circ$.
+\item Нет: внешний угол при $C$ должен быть больше внутреннего угла $A$, но $79^\circ<83^\circ$.
+\item $\angle DAB=31^\circ$, $\angle A=62^\circ$. В $\triangle ABD$: $B=180^\circ-116^\circ-31^\circ=33^\circ$. Тогда $C=85^\circ$, $\angle ADC=64^\circ$.
+\item $B=48^\circ$. В $\triangle ABD$: $A=180^\circ-102^\circ-24^\circ=54^\circ$. $C=78^\circ$, внешний при $C=102^\circ$.
+\item $C=62^\circ$, $B=62^\circ$, $A=56^\circ$. По III признаку $\triangle ABM\cong\triangle ACM$ ($AB=AC$, $BM=CM$, $AM$ общая). Поэтому $BAM=28^\circ$, а равные смежные углы $AMB$ и $AMC$ --- по $90^\circ$.
+\item Вертикальные углы $AOB$ и $COD$ равны; $AO=OC$, $BO=OD$. Значит, треугольники $AOB$ и $COD$ равны по I признаку, следовательно $AB=CD$. Угол $DCO=51^\circ$, внешний угол $DCE=180^\circ-51^\circ=129^\circ$.
+\item $C=68^\circ$, $B=68^\circ$, $A=44^\circ$. $CBD=34^\circ$, значит $BDC=180^\circ-68^\circ-34^\circ=78^\circ$, а $ADB=102^\circ$.
+\item $C=60^\circ$, $BAO=27^\circ$, $ABO=33^\circ$. Тогда $AOB=180^\circ-27^\circ-33^\circ=120^\circ$.
+\item По I признаку $\triangle ABC\cong\triangle ADC$: $AB=AD$, $AC$ общая, $\angle BAC=\angle CAD$. Поэтому $\angle BCA=\angle ACD$. Поскольку внешний угол $BCE=112^\circ$, $\angle BCA=68^\circ$, отсюда $\angle BCD=136^\circ$.
+\item а) Недостаточно: угол не между указанными сторонами (случай «две стороны и противолежащий угол»). б) Достаточно: третий угол тоже равен, после чего применяется II признак. в) Недостаточно: равенство трёх углов не гарантирует равенства треугольников. г) Достаточно, III признак.
+\item Внутренние углы при $B$ и $C$ дополняют равные внешние до $180^\circ$, следовательно, равны. По признаку равнобедренного треугольника $AB=AC$.
+\item Внешний угол равен сумме двух несмежных внутренних, каждый из которых положителен; поэтому он строго больше любого слагаемого.
+\item $B=180^\circ-116^\circ=64^\circ$, $C=64^\circ$, $A=52^\circ$. $\triangle ABN\cong\triangle ACM$ по I признаку: $AB=AC$, $AN=AM$, углы $BAN$ и $CAM$ совпадают с углом $BAC$. Следовательно, $BN=CM$.
+\item Продли луч $AO$ до пересечения со стороной $BC$ в точке $D$. В $\triangle OCD$ угол $AOC$ --- внешний при $O$, поэтому $AOC>ODC$. В $\triangle ABD$ угол $ADC=ODC$ --- внешний при $D$, поэтому $ADC>ABD=ABC$. Значит, $AOC>ABC$.
+\item Внешние углы равны $180^\circ-A$, $180^\circ-B$, $180^\circ-C$. Их сумма $540^\circ-(A+B+C)=360^\circ$. От формы треугольника не зависит.
+\end{enumerate}
+\vspace{6mm}
+{\small\color{gray} Типы заданий соотнесены с темами Волчкевич М. А. «Уроки геометрии в задачах», 7–8 классы: внешний угол, равнобедренный треугольник, признаки равенства. Формулировки и числовые данные в листе авторские.}
+\end{document}
