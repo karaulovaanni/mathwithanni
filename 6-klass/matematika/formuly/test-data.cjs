@@ -15,7 +15,24 @@ let n=0;for(const [key,answers] of Object.entries(expected)){
 assert.equal(D[key].length,answers.length,key);
 D[key].forEach((raw,i)=>{const q=raw.task||raw;assert.ok(Math.abs(q.answer-answers[i])<1e-8,`${key}[${i}] ${q.answer} ≠ ${answers[i]}`);assert.ok(q.text&&q.unit&&q.hint);assert.ok(Number.isFinite(q.answer)&&q.answer>0);n++;});
 }
-for(const c of D.geometryCutouts){assert.equal(c.area,c.width*c.height-c.cutWidth*c.cutHeight);assert.equal(c.perimeter,c.kind==='notch'?2*(c.width+c.height)+2*c.cutWidth:2*(c.width+c.height));assert.ok(c.hintArea&&c.hintPerimeter);}
+assert.equal(D.geometryCutouts.length,3);
+assert.deepEqual(D.geometryCutouts.map(c=>c.kind),['upper','notch','bottom']);
+for(const c of D.geometryCutouts){
+  const {width:w,height:h,cutWidth:a,cutHeight:b}=c;
+  assert.ok(w>a&&h>b&&a>0&&b>0);
+  let poly;
+  if(c.kind==='upper')poly=[[0,0],[w-a,0],[w-a,b],[w,b],[w,h],[0,h]];
+  else if(c.kind==='notch'){
+    assert.ok(c.offset>0&&c.offset+b<h);
+    poly=[[0,0],[w,0],[w,c.offset],[w-a,c.offset],[w-a,c.offset+b],[w,c.offset+b],[w,h],[0,h]];
+  }else poly=[[0,0],[w,0],[w,h],[(w+a)/2,h],[(w+a)/2,h-b],[(w-a)/2,h-b],[(w-a)/2,h],[0,h]];
+  const edges=poly.map((p,i)=>[p,poly[(i+1)%poly.length]]);
+  const area=Math.abs(edges.reduce((sum,[p,q])=>sum+p[0]*q[1]-q[0]*p[1],0))/2;
+  const perimeter=edges.reduce((sum,[p,q])=>sum+Math.hypot(p[0]-q[0],p[1]-q[1]),0);
+  assert.equal(c.area,area,c.title+' area');
+  assert.equal(c.perimeter,perimeter,c.title+' perimeter');
+  assert.ok(c.hintArea&&c.hintPerimeter);
+}
 const tableKeys={motion:[144,60,5,81,60,1.75,2,9,24,24,27],shopping:[185,67.5,.75,238,420,14]};
 for(const key of Object.keys(tableKeys)){D.tables[key].forEach((r,i)=>{assert.equal(r.answer,tableKeys[key][i]);assert.equal(r.cells.filter(c=>c.includes('?')).length,1);n++;});}
 for(const type of ['motion','shopping'])for(const q of D.choices[type]){assert.ok(q.correct>=0&&q.correct<q.options.length);assert.equal(new Set(q.options).size,q.options.length);n++;}
