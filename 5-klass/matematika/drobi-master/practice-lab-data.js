@@ -63,4 +63,18 @@
  P.commonPaint=P.bothPair.filter(t=>t.D<=24).slice(0,8);
  P.triple=[[[1,2],[1,3],[1,4]],[[2,3],[3,4],[5,6]],[[3,5],[7,10],[2,3]],[[1,4],[3,8],[5,12]],[[2,3],[5,9],[7,6]],[[3,4],[7,12],[5,8]]].map(fractions=>({kind:'triple',fractions,q:fractions.map(x=>F(...x)).join(' ; ')}));
  P.paintWalkthrough=[{a:1,b:2,c:3,d:4,D:4},{a:2,b:3,c:3,d:4,D:12},{a:3,b:5,c:7,d:10,D:10},{a:3,b:4,c:5,d:6,D:12},{a:5,b:6,c:7,d:9,D:18},{a:5,b:8,c:7,d:12,D:24}];
+
+ // Topic 11: least common denominators, with separate sets of fractions.
+ const least=(b,d)=>b/P.gcd(b,d)*d;
+ const specs=[[1,4,5,6],[4,5,7,10],[7,8,11,12],[5,9,1,6],[9,10,7,15],[11,12,5,18],[3,7,5,14],[7,9,11,12],[5,6,9,10],[7,15,11,20],[3,8,7,16],[11,14,10,21],[7,12,13,16],[8,15,11,25],[5,9,7,15],[11,18,13,24],[9,20,7,30],[5,16,11,24],[11,15,13,18],[7,10,17,30],[7,18,11,27],[9,14,5,7],[13,20,17,25],[11,24,17,36]];
+ P.choosePair=specs.map(([a,b,c,d])=>({...pair(a,b,c,d),minimum:true,solution:'<p>Наименьший общий знаменатель: '+least(b,d)+'.</p><div class="mx-equation">'+F(a,b)+' = '+F(a*least(b,d)/b,least(b,d))+'; '+F(c,d)+' = '+F(c*least(b,d)/d,least(b,d))+'</div>'}));
+ P.commonDenominatorChoices=[[4,6],[6,10],[8,12],[6,9],[10,15],[12,18],[8,20],[9,15],[14,21],[12,16],[15,20],[18,24],[5,7],[7,9],[5,12],[8,9],[6,18],[7,28],[12,36],[15,30],[16,24],[18,30],[20,25],[24,36]].map(([b,d])=>({kind:'minimumDen',b,d,q:'Найди наименьший общий знаменатель для знаменателей <b>'+b+'</b> и <b>'+d+'</b>.',solution:'<p>Наименьшее число, которое делится и на '+b+', и на '+d+': '+least(b,d)+'.</p>'}));
+ const chooseN=(d,seed)=>{const ns=Array.from({length:d-2},(_,i)=>i+2).filter(n=>P.gcd(n,d)===1);return ns[seed%ns.length]};
+ P.commonPaint=[[2,3,3,4],[5,6,1,4],[7,8,5,12],[7,9,5,6],[4,5,3,10],[5,8,11,12],[7,12,5,6],[3,8,7,16]].map(([a,b,c,d])=>({a,b,c,d,D:least(b,d)}));
+ const dockDen=[[5,6],[7,8],[6,7],[8,9],[9,10],[10,12],[7,12],[9,12],[8,20],[10,14],[12,15],[14,21]];
+ P.commonDock=dockDen.map(([b,d],i)=>{const a=chooseN(b,i+1),c=chooseN(d,i+3),D=least(b,d);return{a,b,c,d,left:[[a*D/b,D],[a*D/b+1,D],[a,b===D?D-1:b]],right:[[c,d===D?D-1:d],[c*D/d+1,D],[c*D/d,D]]}});
+ P.comparePairs=[[5,7,7,10],[7,8,9,10],[8,9,13,15],[9,14,13,21],[11,12,17,18],[11,15,13,20],[13,16,17,24],[13,18,19,30],[17,20,19,25],[11,21,17,28],[17,24,23,36],[19,30,29,45]].map(([a,b,c,d])=>({...pair(a,b,c,d),minimum:true,kind:'comparePair',q:'Приведи к наименьшему общему знаменателю и сравни: '+F(a,b)+' и '+F(c,d)}));
+ P.audits12=specs.slice(0,12).map(([,b,,d],i)=>{const a=chooseN(b,i+3),c=chooseN(d,i+5),D=least(b,d),scale=i%3===2?2:1,valid=i%3===0;return{...pair(a,b,c,d),minimum:true,kind:'auditPair',N:a*D/b*scale+(i%3===1?1:0),D1:D*scale,K:c*D/d*scale,D2:D*scale,valid}});
+ P.triple=[[[2,3],[3,4],[5,6]],[[3,5],[7,10],[11,15]],[[3,4],[5,8],[7,12]],[[4,9],[5,6],[7,18]],[[5,6],[7,10],[11,15]],[[7,12],[11,18],[17,24]]].map(fractions=>({kind:'triple',minimum:true,fractions,q:'Приведи к наименьшему общему знаменателю: '+fractions.map(x=>F(...x)).join(' ; ')}));
+ P.paintWalkthrough=[{a:3,b:4,c:5,d:6,D:12},{a:2,b:5,c:3,d:10,D:10},{a:5,b:8,c:7,d:12,D:24},{a:4,b:9,c:5,d:6,D:18},{a:7,b:10,c:11,d:15,D:30},{a:5,b:12,c:7,d:18,D:36}];
 })();
