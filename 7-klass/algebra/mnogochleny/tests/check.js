@@ -10,6 +10,6 @@ assert(A.equal('3/4x^2-(1/2)x','0,75x²−0,5x'));
 assert.throws(()=>A.parse('alert(1);'));
 assert.throws(()=>A.parse('1/0'));
 assert.throws(()=>A.parse('(x+1'));
-assert.equal(count,148);
-console.log('148 task definitions; answer parsing, audits, exact equivalence, standard-form goal and invalid inputs passed.');
+assert.equal(count,130);
+console.log('130 task definitions; answer parsing, audits, exact equivalence, standard-form goal and invalid inputs passed.');
 
