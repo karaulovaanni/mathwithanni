@@ -7,3 +7,15 @@ body[data-lesson] .unified-lesson-bar{display:flex;align-items:center;justify-co
 
 /* Keep annotated and unannotated fractions on the same baseline. */
 .fraction-with-factor{margin-top:-.82em}.chef-records .mx-equation,.model-record .equation,.solution .equation,.conversion-row,.nx-inline-scale{padding-top:30px!important;padding-bottom:10px!important}.chef-pizzas figcaption{padding-top:30px}
+
+.topics.lesson-tabs .topic-card>a.external-fraction-topic{display:flex;align-items:flex-start;flex:1;padding:20px 24px;min-height:90px;border:0;border-radius:0;font:500 18px/1.5 system-ui,sans-serif;color:var(--ink)}
+.topics.lesson-tabs .external-fraction-topic small{font-size:13px;margin-bottom:8px}
+.topics.lesson-tabs .external-fraction-topic:hover{background:var(--lavender)}
+@media(max-width:620px){.topics.lesson-tabs .topic-card>a.external-fraction-topic{padding:16px;font-size:14px;overflow-wrap:anywhere}.topics.lesson-tabs{grid-template-columns:1fr!important}}
+.fraction-with-factor{margin-right:1.04em}
+.fraction-with-factor .dm-mark{width:2.4em;height:2em;top:.12em;right:-1.64em;color:#d44485;font-size:.68em}
+.dm-mark .dm-value{left:1.13em;right:auto;top:0;color:var(--ink);font-weight:550}
+.fraction-with-factor:has(.dm-value input){margin-right:1.62em}
+.dm-mark:has(input) .dm-value{left:1.38em;top:-.13em}
+.dm-mark .dm-value input[type=number]{appearance:textfield;min-width:2em!important;height:1.65em!important;font-size:max(16px,1em)!important}
+.dm-mark input::-webkit-inner-spin-button,.dm-mark input::-webkit-outer-spin-button{appearance:none}
