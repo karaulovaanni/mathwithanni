@@ -40,3 +40,35 @@ main.wrap{padding-bottom:0}
 .step{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.24em;max-width:100%}
 .equation{row-gap:.55em}
 @media(max-width:480px){.step{gap:.15em}.equation{font-size:23px}.worked .equation:has(.dm-mark){margin-top:32px}}
+.worked{padding:18px 10px}
+.worked small{color:#765d99;font-weight:600}
+.worked .actions{margin-bottom:0}
+.explain{background:#f7f3fc;border-radius:16px;margin:12px auto;padding:15px 12px 8px;max-width:760px}
+.explain p{margin:8px auto 16px}
+.explain .equation:has(.dm-mark){margin-top:32px}
+.scales{display:grid;grid-template-columns:1fr 1fr;gap:8%;max-width:540px;margin:28px auto 8px;position:relative;font-size:26px}
+.scales>div{display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:5px solid #9d7abe;background:#fff;border-radius:15px;padding:13px 4px;box-shadow:0 3px 0 #e7dafa}
+.scales:before{content:'=';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.scales.balanced>div{border-color:#499f93}
+.weight{color:#72539b;font-weight:500;min-width:1em}
+.options button[aria-pressed=true]{background:#e2d4f6;box-shadow:inset 0 0 0 2px #8566ae}
+.options button:has(.term){font-size:26px}
+.signs{display:flex;align-items:center;justify-content:center;gap:12px;font-size:32px;margin:26px auto 14px}
+.symbol{padding:3px;min-width:1.55em;color:#745095}
+.trainer strong:empty{display:none}
+.trainer p{max-width:760px;margin:20px auto;font-size:clamp(18px,2.4vw,23px)}
+@media(max-width:620px){
+ .scales{font-size:20px;gap:10%}.scales>div{gap:4px}
+ .signs{gap:6px;font-size:23px}
+ .options button:has(.term){font-size:22px}
+ .trainer .numbers{max-width:235px;margin-inline:auto}
+ .trainer:has(.numbers button:nth-child(10):last-child) .numbers{max-width:190px}
+ .trainer .equation:has(.step:nth-child(2)){row-gap:12px}
+ .cover{margin-block:24px}
+}
+.beam{display:block;width:min(100%,540px);margin:-8px auto 4px}
+.flight{max-width:570px;margin:18px auto;padding:16px 8px;border-radius:20px;background:#fff}
+.flight svg{width:100%;display:block}
+.stops{display:grid;grid-template-columns: .65fr 1fr 1fr 1fr .65fr;font-size:clamp(11px,2.7vw,17px);color:#594573}
+.flight+.options small{margin-bottom:8px;font-size:15px}
+@media(max-width:480px){.flight+.options small{font-size:13px}.flight+.options button{min-width:28%}}
