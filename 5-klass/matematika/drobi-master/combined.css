@@ -160,3 +160,15 @@ main>section>.trainer{max-width:none}
 @media(min-width:950px) and (max-width:1279px){
  .trainer form>.equation:has(+.entry){max-width:calc(100% - 290px);font-size:35px}
 }
+.ticket label{display:grid;gap:12px;justify-items:center;font-size:clamp(18px,1.7vw,25px)}
+.least{width:3.4em;font-size:1.2em;background:white;color:#473764;border:2px solid #cbb6dc;border-radius:12px;text-align:center;padding:8px}
+.voyage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 42px;font-size:clamp(20px,2vw,30px);margin:16px auto}
+.harbour{max-width:970px;background:linear-gradient(#e1f7ff,#b9e8f4);margin:14px auto;border-radius:24px;padding:12px 0}
+.harbour svg{width:100%;display:block}
+.sailing{stroke:#75b5c7;stroke-width:2;stroke-dasharray:4 4;fill:none}
+.sailing.chosen{stroke:#704290;stroke-width:4;stroke-dasharray:none}
+.harbour~.options small{font-size:clamp(15px,1.2vw,21px);margin-bottom:5px}
+.trainer:has(.numbers button:nth-child(30)) .numbers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));max-width:900px;margin-inline:auto}
+.trainer:has(.numbers button:nth-child(30)) .numbers button{min-width:0}
+@media(max-width:850px){.trainer:has(.numbers button:nth-child(30)) .numbers{grid-template-columns:repeat(6,1fr);max-width:360px}.harbour text{font-size:20px}}
+@media(max-width:600px){.explain .equation{font-size:22px}.explain{padding-inline:3px}.harbour~.options button{min-width:28%}}

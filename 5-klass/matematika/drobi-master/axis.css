@@ -1,0 +1,30 @@
+#fraction-line .axis-game{max-width:none;padding-inline:clamp(9px,2vw,30px);background:#faf6ff}
+.ax-source,.ax-tools,.ax-actions,.ax-select,.ax-convert,.ax-compare,.ax-convert>div,.ax-compare>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.ax-source,.ax-convert,.ax-compare{font-size:clamp(24px,3vw,36px);gap:clamp(12px,4vw,70px)}
+.ax-source>span:first-child,.ax-select button:first-child,.ax-tools button:first-child{color:#65419b}
+.ax-source>span:last-child,.ax-select button:last-child,.ax-tools button:last-child{color:#0a706b}
+.ax-tools{margin:18px auto 6px}
+.ax-scroll{overflow-x:auto;background:white;border:1px solid #e4d7ed;border-radius:20px;margin-block:15px}
+.ax-plane{position:relative;padding:80px 51px}
+.ax-track{height:3px;position:relative;background:#423b60}
+.ax-track:before{content:'';position:absolute;inset:0 -30px;background:inherit}
+.ax-track:after{content:'';position:absolute;right:-33px;top:-6px;border:8px solid transparent;border-left:14px solid #423b60;border-right:none}
+.ax-track>*{position:absolute;transform:translateX(-50%);pointer-events:none}
+.ax-zero,.ax-one{top:26px;font-size:22px}
+.ax-zero{left:0}.ax-one{left:100%}
+.ax-tick{height:19px;width:2px;top:-8px;background:#423b60}
+.g0{background:#8555bd;bottom:3px}.g1{background:#16877f;top:3px}
+.ax-guide{height:24px;width:4px;border-radius:3px}
+.ax-dot{color:white;border-radius:50%;font:600 16px/28px system-ui;width:28px;height:28px;text-align:center;z-index:1}
+.ax-dot.g0{bottom:29px}.ax-dot.g1{top:29px}
+.ax-dot:after{content:'';position:absolute;left:12px;width:4px;height:31px;background:inherit}
+.ax-dot.g0:after{top:26px}.ax-dot.g1:after{bottom:26px}
+.ax-track .ax-pick{background:transparent;pointer-events:auto;border:0;border-radius:8px;top:-26px;padding:0;width:26px;height:55px;z-index:2}
+.ax-track .ax-pick:hover{background:#9577cc44}
+.axis-game input{font:inherit;text-align:center;width:2.55em;border:1px solid #aa90cd;border-radius:10px;padding:4px;background:white;color:#463364}
+.ax-convert{margin-top:42px}
+.ax-convert .fraction-with-factor{margin-right:1.75em}
+.ax-compare{margin-top:15px;gap:16px}
+.ax-status{min-height:1.8em;margin:8px auto}
+.clear-axis{margin-top:12px;border:0;background:transparent;color:#65419b}
+@media(max-width:680px){.axis-game button:not(.ax-pick){padding:8px;font-size:16px}.ax-tools,.ax-actions,.ax-compare>div{gap:5px}.ax-convert{gap:35px}.ax-compare{gap:6px}.ax-stage label{display:grid;justify-items:center;gap:8px}}
