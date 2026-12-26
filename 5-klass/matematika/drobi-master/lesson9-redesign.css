@@ -1,0 +1,108 @@
+/* Scoped to the new lesson. No selectors change other topics. */
+body.l9-active{background:#f7f5f0;color:#292e34}
+body.l9-active .lesson-outline{display:none!important}
+#equivalenceLesson[data-redesign]{--l9-ink:#283c37;--l9-mint:#e1f1e7;--l9-green:#2d745c;--l9-rose:#fce5e4;--l9-border:#e1ded5;--l9-cream:#fffcf6;--l9-purple:#69528c;color:var(--l9-ink);font:500 17px/1.6 system-ui,sans-serif;max-width:1060px;margin:0 auto 72px}
+#equivalenceLesson[data-redesign] .l9-inactive{display:none!important}
+#equivalenceLesson[data-redesign] .property-cover{margin:12px 0 20px}
+#equivalenceLesson[data-redesign] .l9-title-line{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:24px 28px;background:#fffdf8;border:1px solid var(--l9-border);border-radius:24px;box-shadow:0 6px 0 #e7e5df}
+#equivalenceLesson[data-redesign] .l9-eyebrow{font-size:13px;font-weight:750;color:#64766b}
+#equivalenceLesson[data-redesign] h1{font-size:clamp(27px,4vw,44px);line-height:1.13;color:#243b34;letter-spacing:-.04em;margin:8px 0 0;font-weight:780}
+#equivalenceLesson[data-redesign] .l9-title-art{padding:10px 24px;display:flex;align-items:center;gap:17px;font-size:38px;background:#e6f1e8;border:2px solid #d5e6db;border-radius:22px;transform:rotate(3deg)}
+#equivalenceLesson[data-redesign] .l9-stage-nav{display:flex;gap:7px;overflow-x:auto;position:sticky;top:0;z-index:20;padding:9px 5px 11px;margin:0 -5px 22px;background:#f7f5f0ed;backdrop-filter:blur(8px);scrollbar-width:thin}
+#equivalenceLesson[data-redesign] .l9-stage-nav a{flex:1 0 auto;white-space:nowrap;display:block;text-align:center;padding:11px 15px;border:1px solid #dddcd3;background:white;color:#43564d;text-decoration:none;border-radius:13px;font-size:15px;font-weight:720;line-height:1.3}
+#equivalenceLesson[data-redesign] .l9-stage-nav a[aria-current]{background:#2d745c;border-color:#2d745c;color:white;box-shadow:0 3px 0 #215744}
+#equivalenceLesson[data-redesign] > section:not(.l9-inactive){background:#fffdf9!important;border:1px solid var(--l9-border)!important;border-radius:22px!important;box-shadow:0 4px 0 #ece8de!important;padding:clamp(16px,3vw,30px)!important;margin:0 0 24px!important;scroll-margin-top:85px}
+#equivalenceLesson[data-redesign] h2{color:#2b4338!important;font-size:clamp(22px,3vw,30px)!important;letter-spacing:-.026em;line-height:1.23;margin:0 0 18px!important;text-align:left!important;font-weight:780}
+#equivalenceLesson[data-redesign] h3{color:#385347!important;font-size:21px!important;text-align:left!important;margin:18px 0 12px!important}
+#equivalenceLesson[data-redesign] .property-short-rule,#equivalenceLesson[data-redesign] .property-law-statement{background:#e5f2e9!important;border:1px solid #cee4d4!important;border-radius:14px!important;padding:16px 19px!important;color:#285443!important;font-size:19px!important;line-height:1.5!important;text-align:left!important}
+#equivalenceLesson[data-redesign] .property-lab,#equivalenceLesson[data-redesign] .property-common-lab,#equivalenceLesson[data-redesign] .property-factor-game{border:1px solid #deddd3!important;background:#f9f8f2!important;border-radius:18px!important;box-shadow:none!important;padding:clamp(12px,2.5vw,26px)!important}
+#equivalenceLesson[data-redesign] .property-model-pair article{background:#fffdfa!important;border-color:#e4e0d5!important;border-radius:16px}
+#equivalenceLesson[data-redesign] .property-model-caption{color:#305747!important;font-weight:700}
+#equivalenceLesson[data-redesign] .frac{font-size:1.18em;min-width:1.05em;line-height:1.17;color:#263c35}
+#equivalenceLesson[data-redesign] .frac>span:first-child{border-bottom:2px solid currentColor}
+#equivalenceLesson[data-redesign] .mx-frac>span{color:#263c35!important}
+#equivalenceLesson[data-redesign] .mx-frac>span:first-child{color:#a44362!important}
+#equivalenceLesson[data-redesign] .mx-frac>span:last-child{color:#316f62!important}
+#equivalenceLesson[data-redesign] .mx-equation{font-size:clamp(20px,3vw,29px);flex-wrap:wrap;gap:12px}
+#equivalenceLesson[data-redesign] .l9-math{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font-size:clamp(22px,3vw,31px);padding:17px 4px;line-height:1.4;min-width:0}
+#equivalenceLesson[data-redesign] button,#equivalenceLesson[data-redesign] select{font-family:inherit}
+#equivalenceLesson[data-redesign] button{border:1px solid #d8ded3;background:#fffefa;color:#365146;border-radius:11px;font-weight:680;min-height:42px}
+#equivalenceLesson[data-redesign] button.primary,#equivalenceLesson[data-redesign] .l9-check{background:#32765e!important;border-color:#32765e!important;color:#fff!important;box-shadow:0 3px 0 #245541;padding:10px 21px}
+#equivalenceLesson[data-redesign] button[aria-pressed=true],#equivalenceLesson[data-redesign] button[aria-current=step]{background:#dceee2!important;color:#275b45!important;border:2px solid #88b99a!important}
+#equivalenceLesson[data-redesign] button.task-solved{background:#d8f1e0!important;border-color:#65a782!important;color:#205f42!important}
+#equivalenceLesson[data-redesign] button:disabled{opacity:.45;cursor:not-allowed}
+#equivalenceLesson[data-redesign] :is(button,a,input,select,[tabindex]):focus-visible{outline:3px solid #8a64b3;outline-offset:3px}
+#equivalenceLesson[data-redesign] .l9-mode-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#equivalenceLesson[data-redesign] .l9-mode-nav button{padding:9px 13px;font-size:15px}
+#equivalenceLesson[data-redesign] .l9-deck{margin:14px 0 0!important;padding:18px!important;background:#f9faf5!important;border:1px solid #e0e5d9!important;box-shadow:none!important;border-radius:18px!important;min-width:0}
+#equivalenceLesson[data-redesign] .l9-deck-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#607568;font-weight:720}
+#equivalenceLesson[data-redesign] .l9-number-grid{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 17px}
+#equivalenceLesson[data-redesign] .l9-number-grid button{min-width:38px;padding:0 6px;min-height:38px;font-size:15px}
+#equivalenceLesson[data-redesign] .l9-deck-task{padding:20px 10px 10px;border:1px solid #e2e8de;border-radius:15px;background:#fff;text-align:center}
+#equivalenceLesson[data-redesign] .l9-deck-task .practice-question{font-size:clamp(17px,2.2vw,22px)!important;line-height:1.5;margin:0 auto 14px;max-width:700px}
+#equivalenceLesson[data-redesign] .l9-deck-task .practice-visual{max-width:390px;margin:0 auto}
+#equivalenceLesson[data-redesign] .l9-deck-task .l9-check{margin:6px auto}
+#equivalenceLesson[data-redesign] .l9-choice-group{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:12px auto}
+#equivalenceLesson[data-redesign] .l9-choice-group button{padding:9px 14px}
+#equivalenceLesson[data-redesign] .l9-deck input[data-l9-field]{width:clamp(55px,9vw,95px);height:46px;background:#fffdf9;border:1.5px solid #cdd9ce;border-radius:8px;text-align:center;font:700 23px/1 system-ui;color:#284f40;padding:4px;appearance:textfield;min-width:0}
+#equivalenceLesson[data-redesign] .l9-deck input::-webkit-inner-spin-button,#equivalenceLesson[data-redesign] .l9-deck input::-webkit-outer-spin-button{appearance:none;margin:0}
+#equivalenceLesson[data-redesign] .l9-entry{padding:0 3px}
+#equivalenceLesson[data-redesign] .l9-entry>span{padding:4px}
+#equivalenceLesson[data-redesign] .l9-transform .fraction-with-factor{margin-right:1.5em;margin-top:0;padding-top:1.05em}
+#equivalenceLesson[data-redesign] .dm-mark{color:#7757a1}
+#equivalenceLesson[data-redesign] .l9-transform .dm-mark{font-size:.77em;right:-1.55em}
+#equivalenceLesson[data-redesign] .l9-transform .dm-value input{width:2em!important;height:1.6em!important;font-size:18px!important}
+#equivalenceLesson[data-redesign] .l9-field-note{font-size:14px;color:#607568;margin:8px 0 0}
+#equivalenceLesson[data-redesign] .l9-divide-factor{display:inline-flex;align-items:center;gap:9px}
+#equivalenceLesson[data-redesign] .l9-trace{display:inline-flex;padding-right:10px}
+#equivalenceLesson[data-redesign] .feedback{min-height:1.5em;margin:10px 0 0;font-weight:650}
+#equivalenceLesson[data-redesign] .l9-correct{color:#1f7550}
+#equivalenceLesson[data-redesign] .l9-wrong{color:#ae3c4c}
+#equivalenceLesson[data-redesign] .practice-navigation{display:flex;justify-content:space-between;gap:10px;padding-top:12px}
+#equivalenceLesson[data-redesign] .l9-bakery{background:#fcefe4;border:1px solid #eacbb8;border-radius:19px;overflow:hidden}
+#equivalenceLesson[data-redesign] .l9-awning{height:25px;background:repeating-linear-gradient(90deg,#d87980 0 45px,#fff2dd 45px 90px);border-bottom:4px solid #c66f72;border-radius:0 0 10px 10px}
+#equivalenceLesson[data-redesign] .l9-bakery-inner{padding:clamp(12px,3vw,25px)}
+#equivalenceLesson[data-redesign] .l9-bakery-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#equivalenceLesson[data-redesign] .l9-bakery-head strong{display:block;color:#894453;font-size:22px}
+#equivalenceLesson[data-redesign] .l9-order-count{border-radius:20px;background:#fff8ee;padding:7px 12px;font-size:14px;color:#8b4e56;font-weight:700}
+#equivalenceLesson[data-redesign] .l9-cake-grid{display:grid;grid-template-columns:1fr 1fr .65fr;gap:12px;align-items:stretch}
+#equivalenceLesson[data-redesign] .l9-cake-grid figure{background:#fffaf0;border:1px solid #eed9c6;border-radius:15px;margin:0;padding:13px;text-align:center;min-width:0}
+#equivalenceLesson[data-redesign] .l9-cake-grid figcaption{font-size:16px;font-weight:760;color:#8e4d58}
+#equivalenceLesson[data-redesign] .l9-cake{display:block;width:100%;max-width:240px;margin:6px auto 0}
+#equivalenceLesson[data-redesign] .l9-cake [data-cake-piece]{cursor:pointer;touch-action:none}
+#equivalenceLesson[data-redesign] .l9-cake [data-cake-piece]:hover path{stroke:#aa4962;stroke-width:3}
+#equivalenceLesson[data-redesign] .l9-cake-record{padding:0 0 6px}
+#equivalenceLesson[data-redesign] .l9-cake-grid small{font-size:12px;display:block;line-height:1.35;color:#785b50}
+#equivalenceLesson[data-redesign] .l9-cake-tray{border:2px dashed #caa997;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:9px;padding:12px;background:#fae3cb;color:#805442}
+#equivalenceLesson[data-redesign] .l9-cake-tray.l9-drag-over{background:#e1f3df;border-color:#378459}
+#equivalenceLesson[data-redesign] .l9-box-icon{display:block;width:69px;height:53px;position:relative;background:#f4c597;border:2px solid #ae7759;border-radius:7px 7px 12px 12px;box-shadow:inset 0 -12px #daad83;transform:rotate(-5deg)}
+#equivalenceLesson[data-redesign] .l9-box-icon:before{content:'';position:absolute;top:-11px;left:-4px;right:-4px;height:19px;background:#fff0d6;border:2px solid #ae7759;border-radius:8px}
+#equivalenceLesson[data-redesign] .l9-box-icon:after{content:'';position:absolute;inset:0 24px;background:#d67c89;border-left:1px solid #aa5a65;border-right:1px solid #aa5a65}
+#equivalenceLesson[data-redesign] .l9-bakery-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#equivalenceLesson[data-redesign] .l9-order-proof .l9-math{font-size:28px}
+#equivalenceLesson[data-redesign] .l9-stage-footer{display:flex;justify-content:space-between;gap:12px;margin:22px 0 40px}
+#equivalenceLesson[data-redesign] .l9-stage-footer a{padding:11px 15px;border-radius:11px;border:1px solid #d5ded2;background:#fff;color:#2d745c;text-decoration:none;font-weight:720}
+#equivalenceLesson[data-redesign] .l9-stage-footer .l9-next-stage{background:#32765e;color:white}
+@media(max-width:680px){
+ #equivalenceLesson[data-redesign] .l9-title-line{padding:17px;gap:8px}
+ #equivalenceLesson[data-redesign] .l9-title-art{display:none}
+ #equivalenceLesson[data-redesign] .l9-stage-nav a{padding:9px 12px;font-size:14px}
+ #equivalenceLesson[data-redesign] .l9-deck{padding:10px!important}
+ #equivalenceLesson[data-redesign] .l9-deck-task{padding:14px 8px}
+ #equivalenceLesson[data-redesign] .l9-cake-grid{grid-template-columns:1fr 1fr;gap:7px}
+ #equivalenceLesson[data-redesign] .l9-cake-tray{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+ #equivalenceLesson[data-redesign] .l9-box-icon{width:43px;height:34px}
+ #equivalenceLesson[data-redesign] .l9-box-icon:after{inset:0 13px}
+ #equivalenceLesson[data-redesign] .l9-cake-grid figure{padding:8px}
+ #equivalenceLesson[data-redesign] .l9-math{gap:9px}
+ #equivalenceLesson[data-redesign] .l9-number-grid button{min-width:34px;min-height:34px}
+ #equivalenceLesson[data-redesign] .l9-stage-footer a{font-size:14px}
+}
+/* Keep the diagonal annotation clear of the original lab's label. */
+#equivalenceLesson[data-redesign] .property-number-origin .l9-trace{padding-top:27px}
+#equivalenceLesson[data-redesign] .property-number-origin .l9-trace .fraction-with-factor{margin-top:0}
+#equivalenceLesson[data-redesign] .property-number-origin .l9-trace .dm-mark{top:0}
+#equivalenceLesson[data-redesign] .l9-order-proof{padding-top:12px}
+#equivalenceLesson[data-redesign] .property-transformed{animation:none}
+#equivalenceLesson[data-redesign] .l9-deck [hidden]{display:none!important}
+#equivalenceLesson[data-redesign] [data-mode][hidden]{display:none!important}
